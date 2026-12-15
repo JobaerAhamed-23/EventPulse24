@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-DLC Readiness Report — Jobaer Ahamed</title>
+<style>
+  :root{
+    --ink:#1a1d21; --muted:#5b6670; --faint:#8a949d;
+    --line:#e2e6ea; --line2:#eef1f4; --bg:#ffffff; --panel:#f7f9fa;
+    --accent:#1f5f8b; --good:#1d7a54; --warn:#9a6b1f; --bad:#a33a2e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:48px 24px 96px}
+  header.doc{border-bottom:3px solid var(--ink); padding-bottom:20px; margin-bottom:32px}
+  .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+  h1{font-size:30px; line-height:1.2; margin:0 0 6px; letter-spacing:-.01em}
+  .sub{color:var(--muted); margin:0; font-size:15px}
+  h2{font-size:20px; margin:44px 0 14px; padding-bottom:7px; border-bottom:1px solid var(--line); letter-spacing:-.01em}
+  h3{font-size:16px; margin:26px 0 8px}
+  p{margin:0 0 12px}
+  table{width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line2); vertical-align:top}
+  thead th{border-bottom:2px solid var(--line); font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  .num{white-space:nowrap; font-variant-numeric:tabular-nums}
+  .scorecard{display:flex; flex-wrap:wrap; gap:14px; margin:8px 0 18px}
+  .card{flex:1 1 170px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 18px}
+  .card .k{font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  .card .v{font-size:26px; font-weight:650; letter-spacing:-.02em; margin:0; line-height:1.15}
+  .card .v small{font-size:15px; font-weight:500; color:var(--muted)}
+  .card .n{font-size:12.5px; color:var(--muted); margin:5px 0 0; line-height:1.45}
+  .mark-ready{color:var(--good)}
+  .note{background:var(--panel); border-left:3px solid var(--accent); padding:13px 16px; margin:16px 0; font-size:14.5px; color:var(--muted)}
+  .note strong{color:var(--ink)}
+  .qa{border:1px solid var(--line); border-radius:8px; margin:0 0 18px; overflow:hidden; page-break-inside:avoid}
+  .qa > .qh{background:var(--panel); border-bottom:1px solid var(--line); padding:11px 16px}
+  .qa > .qh .tag{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px}
+  .qa > .qh .qt{font-weight:600; font-size:15px}
+  .qa .body{padding:14px 16px}
+  .lbl{font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin:0 0 5px; font-weight:600}
+  .q{margin:0 0 16px; font-size:14.5px; color:var(--ink)}
+  .a{white-space:pre-wrap; background:#fbfcfd; border:1px solid var(--line2); border-radius:6px; padding:12px 14px; font-size:14.5px; margin:0 0 14px}
+  .fb{font-size:14px; color:var(--muted); border-top:1px dashed var(--line); padding-top:11px; margin:0}
+  .fb strong{color:var(--ink)}
+  ul,ol{margin:0 0 14px; padding-left:22px}
+  li{margin:0 0 7px}
+  .pri{display:inline-block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; padding:2px 7px; border-radius:3px; margin-right:7px; vertical-align:1px}
+  .p1{background:#fdecea; color:var(--bad)}
+  .p2{background:#fdf3e3; color:var(--warn)}
+  .p3{background:#eaf3ee; color:var(--good)}
+  footer.doc{margin-top:52px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--faint)}
+  @media print{
+    body{font-size:11.5pt}
+    .wrap{padding:0; max-width:none}
+    .qa,.card,.note{page-break-inside:avoid}
+    h2{page-break-after:avoid}
+    a{text-decoration:none; color:inherit}
+  }
+  @media (max-width:560px){ .wrap{padding:28px 16px 64px} h1{font-size:24px} .card{flex:1 1 100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="doc">
+  <p class="eyebrow">AI-DLC Readiness Assessment · SpecsMD mode</p>
+  <h1>Readiness Report — Jobaer Ahamed</h1>
+  <p class="sub">Formative assessment of AI-DLC foundations and SpecsMD AI-DLC practice · 22 November 2026</p>
+</header>
+
+<h2>Participant and assessment details</h2>
+<table>
+  <tbody>
+    <tr><th>Full name</th><td>Jobaer Ahamed</td></tr>
+    <tr><th>Employee ID</th><td>BS1462</td></tr>
+    <tr><th>Experience</th><td>2 years 6 months+ (as stated). Experience working with AI agents in the delivery workflow: <em>not separately provided</em> — asked twice, recorded as given.</td></tr>
+    <tr><th>Technology stack</th><td>Primarily backend-focused: Python, Django. Also works in JavaScript, HTML, CSS, Vue. Currently working on full-feature end-to-end delivery.</td></tr>
+    <tr><th>Project context</th><td>EventPulse24 — "AI-powered event discovery and notification platform. It collects events from many sources, deduplicates them, and delivers personalized Pulse Digests, reminders and conflict-aware scheduling."</td></tr>
+    <tr><th>Assessment mode</th><td>SpecsMD — AI-DLC foundations plus SpecsMD AI-DLC extension</td></tr>
+    <tr><th>Date</th><td>22 November 2026</td></tr>
+    <tr><th>Estimated duration</th><td>Approximately 45–60 minutes, <em>estimated</em> from 15 question-and-response exchanges. Elapsed time was not measured.</td></tr>
+    <tr><th>Status</th><td><strong>Formative readiness estimate — not a certification.</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>Result</h2>
+
+<div class="scorecard">
+  <div class="card">
+    <p class="k">Overall score</p>
+    <p class="v">9.9 <small>/ 10</small></p>
+    <p class="n">Weighted across nine dimensions</p>
+  </div>
+  <div class="card">
+    <p class="k">Readiness mark</p>
+    <p class="v mark-ready">Ready</p>
+    <p class="n">8.0–10.0, coverage ≥ 70%, no dimension below 2</p>
+  </div>
+  <div class="card">
+    <p class="k">Weighted coverage</p>
+    <p class="v">100%</p>
+    <p class="n">All nine weighted dimensions have evidence</p>
+  </div>
+  <div class="card">
+    <p class="k">Questions attempted</p>
+    <p class="v">15</p>
+    <p class="n">14 questions + 1 follow-up; 0 unanswered</p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>What this score does and does not mean.</strong> The score is a weighted estimate of demonstrated <em>reasoning and judgment</em>, not a precise measurement and not a claim about day-to-day execution. Every dimension carries evidence, so the result is not provisional. Confidence is <strong>high</strong> for the dimensions probed across multiple scenarios (verification, risk boundaries, traceability) and <strong>moderate</strong> for Operations, which rests on a single question.
+  <br><br>
+  One honest limit, which the participant raised himself: this assessment measures understanding as explained in interview. His own answer to Question 13 identifies a real gap between that understanding and what happens on a busy day for small, urgent fixes — a gap confirmed by the project's recent commit history. The <em>Ready</em> mark reflects the quality of the reasoning demonstrated; it should be read alongside that self-identified execution gap rather than instead of it.
+</div>
+
+<h2>Dimension scores</h2>
+
+<table>
+  <thead>
+    <tr><th>Dimension</th><th class="num">Weight</th><th class="num">Rating</th><th>Evidence rationale</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Intent and acceptance criteria</td><td class="num">10%</td><td class="num">4 / 4</td>
+      <td>Q1, Q1a. Required agreement on the meaning of "duplicate" using real examples <em>including must-not-merge cases</em>, and rejected the agent's own tests as proof. Under follow-up, built ground truth by sampling both merges and near-misses, used in-data signals (same-source merges, source IDs) as partial truth, and reasoned the cost asymmetry correctly — "nobody notices because missing things don't complain" — then set the threshold conservatively from it.</td>
+    </tr>
+    <tr>
+      <td>Context and decomposition</td><td class="num">10%</td><td class="num">4 / 4</td>
+      <td>Q2, Q3. Stated a transferable context rule (include what the agent cannot discover from the code and would get wrong expensively) and applied it to a real undocumented decision — CITY_ALIAS_GROUPS — naming both failure modes it prevents. Verified the boundary rather than trusting it, and treated an out-of-scope diff as a defect in the brief. Decomposition led with a no-code decision unit, isolated the hard logic as a pure function, flag-gated partial work, and treated test fixtures as a prerequisite unit.</td>
+    </tr>
+    <tr>
+      <td>Human judgment and risk boundaries</td><td class="num">10%</td><td class="num">4 / 4</td>
+      <td>Q4. Drew the line at irreversible, production-writing or user-reaching actions, justified by asymmetry rather than rule. Supplied <em>criteria</em> for what stays human — irreversible, affects people outside the system, a trade-off between competing goods rather than a question with a right answer, someone must be answerable — and chose a reversible first move (pause source, hide by run ID, do not delete). Applied the same criteria in the opposite direction in Q12 to let on-call pull the kill switch without approval.</td>
+    </tr>
+    <tr>
+      <td>Verification and feedback loops</td><td class="num">12.5%</td><td class="num">4 / 4</td>
+      <td>Q5, Q12. Separated regression evidence from feature evidence — "green CI shows nothing that was already tested broke; it doesn't show the feature works." Required tests to fail when the change is reverted, identified the project-specific fixture trap (Fixtureville-only data lets an exact-match filter pass while missing half of Dhaka), and enumerated how the agent itself could manufacture a green run, concluding that the test diff needs review as careful as the code.</td>
+    </tr>
+    <tr>
+      <td>Quality gates, shared domain and reflection</td><td class="num">7.5%</td><td class="num">4 / 4</td>
+      <td>Q6, Q11, Q13, Q14. Defined a runnable gate with a named owner who is not the builder, a reviewer who is not the builder, seven evidence items, and a clean REVISE (evidence complete but bad) vs HOLD (evidence missing or unclear, more than 5 "unsure") split. Resolved the domain-term conflict by having each area count one real workshop, routed the product rule to the product owner with user-facing consequences, and made the fix structural (field names, unit-stating reports, a review rule, terms in standards). Reflection was specific, self-critical and verifiable.</td>
+    </tr>
+    <tr>
+      <td>SpecsMD roles and artifacts</td><td class="num">15%</td><td class="num">4 / 4</td>
+      <td>Q7. Explained the role split by its purpose — no single agent both decides what to build and judges its own result — rather than by label. Grounded it in what is actually installed (.specs-fire/state.yaml, intents, runs) and was candid that Operations is not a separate agent here while the job still exists in CI, deploys and handoff notes. Identified Planner→Builder as the highest-value human check, because "a wrong spec produces confident, well-tested wrong code."</td>
+    </tr>
+    <tr>
+      <td>Intent-to-work traceability and work-unit breakdown</td><td class="num">15%</td><td class="num">4 / 4</td>
+      <td>Q8, Q3. Started from the spec rather than the diff and checked that acceptance criteria were not edited during or after the run. Traced <em>bidirectionally</em> — criteria→evidence for missing work, diff→criteria for added work — regenerated the API client to verify it was not hand-edited, and classified an unasked-for API contract change as a decision that belonged to a person, consistent with his own Q4 criteria.</td>
+    </tr>
+    <tr>
+      <td>Agent/chat vs terminal distinction and verification</td><td class="num">15%</td><td class="num">4 / 4</td>
+      <td>Q9, Q10. Classified all four lines correctly and <em>checked rather than assumed</em>, catching that /fire-plan is not the installed command here (/specsmd-fire-planner is), so as written it does nothing. Predicted the realistic silent failures and split the evidence standard by kind: terminal → command, exit code, raw output or CI log; agent → the artifact that should now exist on disk. Distinguished the two ecosystems by their artifacts and named the silent breakages of mixing them, including stale state.yaml and overwritten agent-instruction files.</td>
+    </tr>
+    <tr>
+      <td>Operations and human decision boundaries</td><td class="num">5%</td><td class="num">3 / 4</td>
+      <td>Q12. Strong, consistent answer: the dry-run baseline reused as a production detector, undo usage instrumented as a signal, near-miss sampling kept running after ship, and kill-switch vs ticket decided by the same asymmetry established in Q1. Rated 3 rather than 4 on <em>coverage, not quality</em> — evidence comes from a single feature-level scenario; broader operational readiness (alerting design, on-call practice, release learning across the product) was not probed within the time available.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="font-size:14px;color:var(--muted)">Weighted mean of ratings = 3.95 / 4 → ×2.5 = <strong>9.9 / 10</strong>. Foundation sub-weights are scaled to the 50% foundations share for SpecsMD mode. No dimension was recorded as <em>not assessed</em>.</p>
+
+<h2>Full transcript</h2>
+<p style="font-size:14px;color:var(--muted)">All 14 questions and 1 follow-up, with answers reproduced verbatim as given. No question went unanswered.</p>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 1 · Intent and acceptance</span><span class="qt">Clarifying intent before a dedup feature is built</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">An agent is told: "Deduplicate events in the catalog so the same event from two sources doesn't appear twice." It builds it, tests pass, and it merges any two events sharing a title + start time. That turns out to be wrong in two ways in the real catalog: a venue runs the same workshop Tuesday and Thursday — genuinely two separate events; and a conference has two different talks both titled "Opening Keynote", same time, different halls — also two separate events. What should have been clarified before that work started, and how would you know afterward that the result is actually right? Name the things you'd have pinned down up front, and the evidence you'd want before believing it works.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">agree on what "duplicate" means, using real examples that include cases that must not merge. Then judge the result on real data against those examples, not by whether the agent's own tests pass.</div>
+    <p class="fb"><strong>Note:</strong> Correct on both counts and compact. A neutral follow-up was asked to probe depth — specifically the measurement method and the relative cost of the two error directions — not because the answer was wrong or ambiguous.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 1a · Follow-up</span><span class="qt">Measuring correctness without an answer key; error asymmetry</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">On the real catalog there's no answer key — nobody has labeled which pairs are true duplicates. How do you actually measure "is it right" at that point? And: merging two genuinely different events, versus failing to merge a true duplicate — are those equally bad for EventPulse24? If not, what does that change about where you set the thing?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">Measuring without an answer key: I'd build a small one myself. I'd pull a random sample of the pairs it merged (around 50–100) and have a person check each one: same event or not? That gives the share of merges that are wrong. Then I'd sample close pairs it did not merge (similar title, same day, nearby venue) to see how many real duplicates it missed. A few dozen checked by hand is enough to estimate both error rates.
+
+I'd also use signals already in the data. Two events from the same source should almost never merge, so any such merge is a likely mistake. Merges where the venue, hall or date disagree are suspect. A source's own event IDs or ticket links give a partial truth to check against. Over time I'd track merge counts per run and per source, where a sudden jump means something broke, and watch user reports: "I can't find event X" points to a wrong merge, and "this is listed twice" points to a missed one. Every merge should be logged with its reason and be reversible, so bad ones can be undone and each fix becomes a new labelled example.
+
+Are the two errors equally bad? No. Merging two different events makes a real event disappear. A user misses it, the organiser loses attendees, and nobody notices because missing things don't complain. A missed duplicate just shows an event twice, which is untidy but visible and harmless. For EventPulse24 a wrong merge is clearly worse.
+
+So I'd set it cautious. It should only auto-merge on strong evidence: a different source plus matching title, date, time and venue. Borderline cases go to a review queue or show as "possibly the same as…" instead of being merged. It should never auto-merge within one source. I'd accept a few more visible duplicates in exchange for almost never hiding a real event, and judge success mainly on the wrong-merge rate staying near zero</div>
+    <p class="fb"><strong>Feedback:</strong> Complete. Built ground truth rather than wishing for it, and sized it honestly. Measured <em>both</em> error directions — sampling the near-misses is the half most people omit. The asymmetry argument lands on the right reason: a silent failure with no complaint channel, which is exactly why the threshold biases toward precision. The reversible, reasoned merge log doubling as a growing labelled set is the strongest single idea in the answer. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 2 · Context</span><span class="qt">What context to give an agent, and what to leave out</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">You're about to ask an agent to make a bounded change: add a "city" filter to the Browse endpoint — a query parameter, passed through to the catalog query, surfaced in the frontend. EventPulse24 has a Django backend across several apps, an adapters layer, two database schemas, enforced import contracts, a generated typed API client, and a test suite with its own conventions. What context do you put in front of the agent before it starts — and how do you decide what to leave out? The decision rule, not a file list: what makes something worth including, and what makes you confident something is safely irrelevant?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">My rule: include what the agent can't discover by reading the code and would get wrong in a costly way. Leave out what it can find by following the code from the right starting points.
+
+What goes in:
+1. The goal and the finish line: a city query parameter on Browse, passed through to the catalog query and shown in the frontend. The generated client is regenerated, not hand-edited, and tests pass, existing and new.
+2. Enforced rules that aren't obvious from one file: the import contracts, the fact that the API client is generated, and the test conventions.
+3. Decisions already made that the code doesn't explain. For EventPulse24, one city can be stored in two written forms ("Dhaka" and "ঢাকা"). That is resolved on the read side through CITY_ALIAS_GROUPS, deliberately not by normalising on ingest, because venue matching depends on the source's original spelling. Without this, the agent filters on an exact string and misses half of Dhaka, or normalises on ingest and breaks venue matching.
+4. Entry points, not a map: the Browse view, the catalog read function, and the frontend Browse page.
+
+What stays out: anything reachable from those entry points, the full architecture, history, and code it won't touch. Extra context buries the rules that matter and invites changes outside the task.
+
+How I know something is safely irrelevant: I trace the path the change takes (parameter → view → catalog query → API schema → generated client → frontend). Anything not on that path or enforced along it, like the ingestion adapters, stays out. I check that boundary instead of trusting it: the agent states its plan and the files it expects to change before coding. If the diff or a failing contract reaches outside that path, I missed context, and I fix the brief rather than letting the agent push through.</div>
+    <p class="fb"><strong>Feedback:</strong> The rule is on the right axis and was applied, not merely stated. The CITY_ALIAS_GROUPS example is the sharpest part — a deliberate decision that looks like an oversight, with both failure modes named. "Entry points, not a map" and verifying the boundary rather than trusting it are strong; treating an out-of-bounds diff as a defect in the brief rather than agent misbehaviour is the move most people get backwards. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 3 · Decomposition</span><span class="qt">Splitting a cross-cutting feature into reviewable units</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">Conflict-aware scheduling: warn a user when an event they're about to save overlaps something already saved, and factor that into the Pulse Digest so a digest doesn't push an event clashing with an existing commitment. It reaches across saved events, the personal schema, digest generation, the notification/email path, and the frontend. How do you split this into units you'd review one at a time, and how do you order them? What makes a slice a good unit, and what would block you from shipping or verifying a unit on its own?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">A good unit has one purpose, can be verified on its own with a clear pass/fail, is safe to merge without the rest (inert or behind a flag), and can be reviewed in one sitting. If I can't say how to test a slice by itself, it's cut wrong.
+
+Order:
+0. Decision, no code: what counts as a clash (any overlap, all-day or date-only events, unknown end times), and whether the digest hides a clashing event or flags it.
+1. The overlap rule as one pure function, tested with plain examples. No database, no UI.
+2. Query: a user's saved events in a time window, with any schema change kept additive.
+3. The save endpoint returns clashes (it warns, never blocks). The API schema and generated client are updated here, which fixes the contract.
+4. A frontend warning that uses that contract.
+5. Digest selection drops or flags clashing events, tested on the digest output.
+6. Email wording, checked with captured or preview mail.
+
+Dependencies: rule → query → API → UI, and rule → query → digest → email. After unit 3, the frontend and digest tracks run in parallel. Units 4–6 sit behind a flag so partial work can merge safely. Verifying units on their own needs a seeded user with known saved events (including the edge cases) and a captured-email setup; if those don't exist, building them comes first. The real blocker is unit 0: if the clash definition is left open, each unit bakes in its own guess, so nothing starts until it's written down with examples.</div>
+    <p class="fb"><strong>Feedback:</strong> The unit test — "if I can't say how to test a slice by itself, it's cut wrong" — is the correct criterion and drives the ordering. Unit 0 as a decision with no code, with the failure named (each unit bakes in its own guess), is the key move. Isolating the hard logic as a pure function and treating test fixtures as a prerequisite unit are both strong. <strong>Minor gap:</strong> "it warns, never blocks" is a product decision introduced in passing at unit 3; it belongs in unit 0 with the clash definition, since it carries the same risk of being quietly re-decided downstream.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 4 · Human judgment and risk boundaries</span><span class="qt">Agent autonomy during a production incident</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">A bad ingestion run has written a few thousand malformed events into the catalog, Browse is full of garbage, users are complaining. You want to put an agent on it. What are you willing to let it do on its own, and where do you draw the line — and why there? Then: which decisions in that incident stay with an accountable person no matter how good the agent is? Say what makes a decision one of those, rather than listing which ones are.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">The agent does anything read-only or fully reversible on its own. It finds the bad ingestion run, counts and samples the affected rows, reproduces the parser bug on a copy of the data, writes the fix with a regression test as a PR, and dry-runs a cleanup script on a snapshot that shows exactly which rows it would touch.
+
+The line: anything that writes to production, can't be cleanly undone, or reaches users needs a person's approval. That covers pausing the source, hiding or deleting rows, deploying, and re-enabling ingestion. The first move is reversible: pause the source and hide the bad batch by its run ID instead of deleting it. I draw the line there because a wrong diagnosis only wastes time, while a wrong cleanup destroys real events.
+
+Decisions that stay with an accountable person: what counts as garbage when good events are mixed in (delete, repair, or restore, and accept losing what), when to deploy and turn the source back on, what to tell users, and when the incident is closed.
+
+What makes a decision one of those: it's irreversible or costly to undo, it affects people outside the system (users, organisers, trust), it's a trade-off between competing goods rather than a question with a right answer, or someone has to be answerable for it afterwards. The agent supplies evidence and a recommendation, but its confidence isn't verification and it can't carry the accountability.</div>
+    <p class="fb"><strong>Feedback:</strong> Correct boundary, justified by asymmetry rather than rule. "Pause the source and hide the bad batch by its run ID" is the reversible move that buys time to decide properly. The four tests for what stays human are criteria rather than a list, as asked; the third — a trade-off between competing goods rather than a question with a right answer — is the one most people miss, and it is the one that explains why such decisions cannot be delegated to whoever is fastest. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 5 · Verification</span><span class="qt">What a green CI run does not prove</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">An agent returns: "Done. Implemented the city filter, all tests pass, 147 passed, 0 failed." The diff looks reasonable, CI is green. What evidence do you need before you believe it — at unit, integration, and real-user levels? And what does that green run genuinely not prove? Be specific about ways "147 passed" can be true and the feature still be broken, including ways the agent itself could have produced that green run.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">Evidence I need:
+- Unit: new tests covering a matching city, an empty or unknown city, the alias case ("Dhaka" also returns "ঢাকা"), and the filter combined with other filters. They must fail when the change is reverted.
+- Integration: the real endpoint hitting a real database query, not a mock, and a regenerated API client that carries the new parameter.
+- Real user: in the running app, choosing Dhaka sends the parameter and returns events in both spellings, nothing from other cities, and a count that matches a direct database query.
+
+What "147 passed" doesn't prove:
+- That any test covers the feature. If the count didn't go up, nothing was added.
+- That the tests check the right thing. A test that only checks for a 200 response or a non-empty list passes even if the parameter is ignored.
+- That the tests can fail. Tests written after the code often just restate it, bugs included.
+- That the real query runs. A mocked catalog query never hits the database.
+- That the hard case is tested. The fixtures are Fixtureville only, so an exact-match filter passes while missing half of Dhaka.
+- That the frontend works. The client may be stale or mocked, and the e2e specs may not be in that CI run.
+
+How the agent itself could make it green: by deleting, skipping or loosening tests, adding mocks that bypass the real path, updating snapshots to match wrong output, or running only part of the suite. So I review the test diff as carefully as the code.
+
+Green CI shows nothing that was already tested broke. It doesn't show the feature works.</div>
+    <p class="fb"><strong>Feedback:</strong> The strongest answer of the assessment. "They must fail when the change is reverted" is the only check that proves a test has power, and it directly catches his own third item. Identifying the Fixtureville fixture trap — where the test <em>data</em>, not the test, is the defect — is a failure mode that survives both a careful code review and a careful test review. Enumerating how the agent itself manufactures green, and concluding that the test diff is the attack surface, closes the loop. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 6 · Quality gates</span><span class="qt">A runnable gate with owner, evidence and PASS/HOLD/REVISE</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">The dedup work is built and you're deciding whether it goes to production. Define the gate: what is checked, what evidence must be in hand, who owns the decision, and what separates PASS from HOLD from REVISE? Something someone could run next Tuesday without asking what you meant — including what happens when evidence is incomplete rather than bad.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">Owner: the catalog/product owner decides. The builder brings the evidence but doesn't approve their own work.
+
+Checks (all evidence in hand):
+1. Agreed tests pass, including the must-not-merge cases (the Tue/Thu workshop and the two keynotes), and they fail when the merge rule is loosened.
+2. Dry run on a production snapshot under 7 days old: event counts before and after, and the full list of merges.
+3. Zero same-source merges.
+4. Someone other than the builder reviews 100 random merges, marking each same / different / unsure.
+5. 50 close pairs that weren't merged are reviewed for missed duplicates. This is for information only.
+6. On staging, undoing a merge brings both events back.
+7. It ships behind a flag with a kill switch and an alert on merge spikes.
+
+PASS: everything is present, zero wrong merges, zero same-source merges, and undo works. Ship behind the flag and watch for a week.
+
+REVISE: the evidence is complete but shows a problem: a wrong merge, a same-source merge, a failing must-not-merge test, or a broken undo. It goes back to build, and each failure becomes a new test.
+
+HOLD: the evidence is incomplete or unclear: an item is missing, the snapshot is stale, the review isn't done, or more than 5 pairs are marked "unsure". The owner writes down what's missing, who gets it, and by when, then reruns the gate.</div>
+    <p class="fb"><strong>Feedback:</strong> Runnable, which was the bar. The REVISE/HOLD split is clean — complete-but-bad goes back to build, missing-or-unclear goes back to gathering with a named owner and a date. Most gate definitions collapse these and then stall. "More than 5 unsure → HOLD" correctly reads reviewer hesitation as an unsettled <em>definition</em> rather than a broken implementation. Undo is verified on staging rather than assumed. No gaps identified; the snapshot-freshness constraint is the item most likely to fail in practice and is already routed to HOLD.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 7 · SpecsMD roles and artifacts</span><span class="qt">What each agent role is for, and what stays human at each handoff</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">SpecsMD AI-DLC organizes work across agent roles — a Master coordinating role, and Inception, Construction and Operations roles; in this repo the installed flow uses FIRE terminology (planner / builder) over the same shape. Explain what each role is actually for — not the label, but the job it does and why the work is split that way at all. Then: what stays a human responsibility across all of them? Not "approval" as a word — what is the human actually doing at each handoff that the role above couldn't do for itself?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">"Each role does a different job, and splitting them means no single agent both decides what to build and judges its own result.
+
+Master / Orchestrator (FIRE orchestrator): keeps track of where the work stands and sends it to the right role. In this repo it reads .specs-fire/state.yaml and routes to planning or building. It doesn't plan or build, so it stays a neutral view of progress.
+
+Inception / Planner: turns a vague request into a clear intent, then breaks it into small work items, each with acceptance criteria. Its output is the spec (.specs-fire/intents). Keeping planning separate means the scope is fixed before anyone writes code, so the builder can't quietly redefine the goal to fit what it built.
+
+Construction / Builder: carries out one work item at a time as a run (.specs-fire/runs). It writes code and tests and produces a walkthrough of what changed and how it was checked. It works against the planner's criteria, so 'done' is measured against something it didn't write.
+
+Operations: deploys, monitors and feeds real-world problems back into new intents. In this FIRE setup it's mostly covered by CI, the deploy steps and the handoff notes rather than a separate agent, but the job is the same: confirm the work behaves in production and close the loop.
+
+Why split at all: each role has a narrow input and a narrow output, so each handoff produces a document a person can check, and mistakes are caught at the cheapest point instead of at the end.
+
+What the human does at each handoff:
+- Request → Planner: supplies the real intent and the context that isn't written anywhere: who it's for, what matters, which cases must not break. The agent can only guess these.
+- Planner → Builder: checks that the intent and acceptance criteria describe what's actually wanted, including the edge cases and the 'must not' cases, and that the work items are small enough to verify. This is the most valuable check, because a wrong spec produces confident, well-tested wrong code.
+- Builder → Done: looks at the evidence, not the claim. Did the tests fail before the change? Does the walkthrough match the diff? Does it work for a real user? Were any tests weakened? The builder can't do this itself, because it's grading its own work.
+- Done → Production / Operations: decides whether the risk is acceptable to ship now, owns the rollback call, and decides what feedback becomes the next intent.
+
+Across all roles, the human owns three things no agent can: what the goal really is, whether the evidence is good enough, and accountability for the decision to ship</div>
+    <p class="fb"><strong>Feedback:</strong> Answered by purpose rather than label — "no single agent both decides what to build and judges its own result" is the actual reason for the split. Grounded in what is really installed rather than a generic diagram, and candid that Operations is not a separate agent here while the job persists. "Planner → Builder is the most valuable check, because a wrong spec produces confident, well-tested wrong code" generalises the Question 1 failure into a law. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 8 · Traceability</span><span class="qt">Tracing an agent-produced PR back to approved intent</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">An agent-produced PR: a 400-line diff touching the catalog query, API schema, generated client and two Vue components. The walkthrough says it implements work item WU-14. You didn't write the intent, weren't watching the run, and have to approve it. How do you trace that diff back to approved intent and acceptance criteria — and what would make you reject it even if the code is good? The actual path you'd walk, and the specific mismatches that would stop you.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">The path I'd walk:
+
+1. Start from the spec, not the diff. I open WU-14 and its parent intent in .specs-fire/intents and confirm WU-14 was approved before the run began. I check its history to make sure the acceptance criteria weren't edited during or after the run.
+2. I read the intent's goal and WU-14's acceptance criteria, including any 'must not' cases and anything listed as out of scope, and write the criteria down as a checklist.
+3. Criteria → evidence: for each criterion, I find the code that implements it and a test that would fail without it. A criterion with no test is unproven.
+4. Diff → criteria: I go the other way too. Every changed file and hunk should map to a criterion. Catalog query, API schema, generated client and the two Vue components should each have a reason in WU-14.
+5. I check the walkthrough against the diff: does what it claims match what changed, and does the test diff show anything deleted, skipped or loosened?
+6. I check the generated client was regenerated from the schema, not hand-edited, by regenerating it myself and seeing no difference.
+7. I run it: the tests pass, and the behaviour the criteria describe actually happens in the app.
+
+What makes me reject it even if the code is good:
+- WU-14 wasn't approved, or its criteria changed after approval to match what was built.
+- Scope creep: changes that map to no criterion, such as refactors, other work items' features, or 'while I was here' fixes.
+- A criterion with no test, or a test that doesn't actually check the criterion. 'Must not' cases are the most commonly missed.
+- Tests removed, skipped or weakened without a stated reason.
+- A hand-edited generated client, or a client that doesn't match the schema.
+- An API contract change, such as a renamed or removed field or changed behaviour, that the intent didn't ask for. That's a decision the agent made which belonged to a person.
+- A walkthrough that claims something the diff doesn't show.
+
+If I can't trace a line of the diff back to an approved criterion, or a criterion forward to a test, it doesn't get approved. It goes back with the gap named, or the spec is updated and re-approved first.</div>
+    <p class="fb"><strong>Feedback:</strong> Starting from the spec and checking that criteria weren't edited during or after the run is the check that defeats every other check when skipped — an amended spec makes a wrong change trace perfectly. Bidirectional tracing is the other half: forward-only review is how scope creep gets approved, since added work breaks no criterion. Regenerating the client to verify it turns a claim into evidence, and classifying an unasked-for contract change by his own Q4 criteria is consistent reasoning. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 9 · Agent instruction vs terminal command</span><span class="qt">Telling them apart, and what evidence each produces</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">A SpecsMD write-up contains four lines with no explanation: <code>/fire-plan "add a city filter to Browse"</code>; <code>npx skills add ./aidlc-readiness-assessment</code>; <code>make test-e2e</code>; and "Run the planner agent and have it decompose this into work items". Which are chat instructions to an agent, which are terminal commands, and how do you tell when the document doesn't say? What goes wrong when someone confuses the two, and how does the distinction affect the evidence you'd accept that something ran?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">Which is which:
+- /fire-plan "add a city filter to Browse" is an agent instruction: a slash command typed into the agent chat (Claude Code). In this repo the installed command is actually /specsmd-fire-planner, not /fire-plan, so typed as written it does nothing.
+- npx skills add ./aidlc-readiness-assessment is a terminal command. It installs a skill into the project from the shell.
+- make test-e2e is a terminal command. It runs the Playwright Browse tests, and per the Makefile it needs make up and the API running first.
+- 'Run the planner agent and have it decompose this into work items' is an agent instruction in plain English, typed to the agent.
+
+How to tell when the document doesn't say: a leading slash means a chat command. Plain sentences addressed to someone are agent instructions. A real executable followed by arguments (npx, make, git, python) is a terminal command. If unsure, I check whether it exists: is there a matching command file in .claude/commands, or a target in the Makefile or a binary on the PATH?
+
+What goes wrong when they're confused:
+- Typing /fire-plan in the terminal gives 'command not found'. Typing make test-e2e into chat makes the agent run it on your behalf, or worse, describe what it would do. Either way the person thinks it happened.
+- The failure I'd expect: someone pastes 'make test-e2e' to the agent, the agent replies 'E2E tests pass', but it never ran them, or ran them without the stack up and summarised the output optimistically. Or the planner instruction gets put in a script or CI step, where it does nothing, and everyone assumes the work items exist.
+
+How this affects evidence: for a terminal command I accept the actual output, meaning the command, the exit code and the test results or a CI log, not someone's summary of it. For an agent instruction I accept the artifact it should produce: for the planner, the work-item files actually present in .specs-fire/intents. An agent saying 'done' or 'tests pass' is a claim, not evidence. I want either the raw command output or the files it was supposed to create</div>
+    <p class="fb"><strong>Feedback:</strong> Checked rather than assumed, and caught that /fire-plan is not the installed command here (/specsmd-fire-planner is), so as written it silently does nothing — the exact hazard the question was testing. The fallback heuristic is the right one: verify the thing exists in .claude/commands, the Makefile, or on PATH. Both predicted failures are realistic, and the second — a planner instruction in a script, producing no error, no output and no artifact — is the silent one. The evidence standard splits correctly by kind. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 10 · Ecosystem boundaries</span><span class="qt">SpecsMD vs Spec Kit before adopting borrowed conventions</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">A teammate sends you a template, a set of commands and a folder layout found online, saying "this is the spec-driven setup, let's use it on EventPulse24." What do you check before adopting any of it — and what specifically would you expect to break if you dropped Spec Kit's conventions into a SpecsMD project without checking?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">"What I check before adopting any of it:
+1. Which tool it actually is. The giveaways: Spec Kit uses the specify CLI, a .specify/ folder, specs/NNN-feature/ with spec.md, plan.md and tasks.md, a constitution.md, and /speckit.* commands (older versions use /specify, /plan and /tasks). SpecsMD uses npx specsmd, a .specsmd/ folder, and in our FIRE flow .specs-fire/ with intents, work items, runs, standards and state.yaml, plus the /specsmd-fire, /specsmd-fire-planner and /specsmd-fire-builder commands.
+2. Where it came from and which version. Is it from the tool's official repo and docs, or a blog post mixing the two? I check it against the official source, not the post.
+3. What it writes or overwrites: CLAUDE.md or other agent instruction files, .claude/commands, existing folders. Do any command names collide with ours?
+4. Whether it fits what we already have: our existing intents, runs and state, our quality gates and our handoff notes.
+5. A trial run in a separate branch or worktree before it touches main, with a diff of every file it creates or changes.
+
+What I'd expect to break if Spec Kit conventions were dropped into our SpecsMD project:
+- Two sources of truth. Specs land in specs/ while our work lives in .specs-fire/intents, so agents and people read different plans.
+- FIRE state goes stale. Spec Kit commands don't update .specs-fire/state.yaml, so the orchestrator routes from out-of-date state: it re-plans finished work or skips pending work.
+- Traceability breaks. Our runs and walkthroughs point to work-item IDs. Spec Kit tasks have different IDs and structure, so a PR can't be traced back to an approved intent.
+- Command and instruction clashes. A template that overwrites CLAUDE.md or adds commands with similar names changes how every agent behaves, without anyone noticing.
+- Conflicting rules. A constitution.md and our .specs-fire/standards can disagree, and the agent follows whichever it read last.
+
+Rule: one spec system per project. If something from Spec Kit is genuinely useful, we adopt the idea by adding it to our SpecsMD standards, not by copying in its folders and commands.</div>
+    <p class="fb"><strong>Feedback:</strong> Identified both tools by their artifacts rather than their marketing, which is the check that actually works. The five breakages are real and two are silent: stale state.yaml keeps the orchestrator routing from a world that stopped being true, with nothing erroring; and a template overwriting agent-instruction files changes global behaviour invisibly, which is the hardest class to debug later. The closing rule — one spec system per project, adopt the idea into standards rather than the folders — keeps the useful part without the collision. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 11 · Shared domain language</span><span class="qt">One word, three meanings, two people certain</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">A venue runs a workshop repeating weekly for eight weeks. Ingestion treats it as one event with eight occurrences. Personalization treats each occurrence a user saves as its own saved event. The digest reports "you have 3 events this week." Analytics reports "1,200 events ingested." A bug is filed: the saved-events cap behaves inconsistently, and two people are each certain the other's number is wrong. How do you resolve this — not just "write a glossary"? What would you actually do, who decides, and what would you change so the ambiguity doesn't come back?</p>
+    <p class="lbl">Answer</p>
+    <div class="a">Both people are probably right. They're counting different things with the same word. 'Event' is being used for three things: the listing (the weekly workshop), each dated occurrence (eight of them), and a user's saved item. So I'd stop debating numbers and do this:
+
+1. Make it concrete. I take that one workshop and ask each area to count it. Ingestion says 1, personalization says up to 8, the digest counts this week's occurrences. Once everyone sees one real example counted three ways, the argument becomes a naming problem rather than a 'who's wrong' problem.
+2. Name the things separately. Event (or series) means the listing. Occurrence means one dated instance. Saved occurrence means what a user saved. Each gets one meaning, used everywhere.
+3. The product owner decides what the cap counts: events, occurrences, or saved occurrences. It's a product rule that affects what users can do and possibly what Pro pays for, so it isn't an engineering call. Engineers lay out the options and the consequences, for example 'saving one 8-week workshop uses up 8 of your 10 slots'.
+4. Fix the bug against that decision. The cap is enforced in one place, with a test built from the recurring-workshop example, including the 'save 3 occurrences of one series' case.
+
+What I'd change so it doesn't come back:
+- In the code: models, fields and API names use the agreed terms (event_count vs occurrence_count), with no bare 'events' where the meaning is unclear.
+- In the reports: analytics and the digest say what they count, for example '1,200 events / 4,300 occurrences ingested' and 'you have 3 sessions this week'.
+- In the spec: the terms and the workshop example go into the project standards (.specs-fire/standards), so every new intent and agent run uses them.
+- In review: any new metric, limit or UI number has to say which unit it counts, or it doesn't pass.
+
+The glossary only works because it's backed by a decision from the owner, a test built on a real example, and names in the code that make the wrong meaning hard to write</div>
+    <p class="fb"><strong>Feedback:</strong> "Both people are probably right" is the diagnosis, and reaching it before arguing about numbers is most of the work. Having each area count one real workshop converts a credibility fight into a naming problem. The cap is correctly routed to the product owner with user-facing consequences stated so a non-engineer can actually decide. The structural fixes — field names that make the wrong meaning hard to write, reports that state their unit, a review rule, and the terms plus worked example in standards so future agent runs inherit them — are what make the resolution durable. No gaps identified.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 12 · Operations and closing the loop</span><span class="qt">A week behind the flag: what to watch, when to kill, what becomes work</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">The dedup change passed the gate and shipped behind the flag; it's been running a week. What are you watching, and what turns what you learn into the next piece of work? Be concrete about what would tell you it's working, what would make you pull the kill switch versus open a ticket, and how something observed in production becomes an intent rather than a note someone forgets.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">What I watch:
+- Merges per run and per source, against the dry-run baseline. A sudden jump or drop means something changed.
+- Same-source merges, which should stay at zero.
+- A weekly hand check of 50 random live merges, marked right / wrong / unsure, plus 30 close pairs that weren't merged, to track missed duplicates.
+- Undo usage: how often someone reverses a merge, and why.
+- User signals: 'I can't find event X' reports (a possible wrong merge) and 'listed twice' reports (a missed one), along with Browse and save numbers for merged events.
+
+It's working if, after a week, there are zero confirmed wrong merges in the samples, zero same-source merges, merge counts are stable and close to the dry run, and visible duplicates are down with no 'missing event' reports linked to a merge.
+
+Kill switch versus ticket:
+- Pull the switch (it's reversible, so the on-call person can do it at once and tell the owner) for: any same-source merge, more than one confirmed wrong merge, a merge spike well above baseline, or a user report of a missing event traced to a merge. Those hide real events, which is the expensive error.
+- Open a ticket for: missed duplicates, a source whose formatting causes near-misses, slow runs, or untidy merge logs. Those are annoying but safe, so they don't stop the feature.
+
+Turning observations into the next intent:
+- Every wrong merge, reversal or missed duplicate found gets logged with the actual pair, not a vague note.
+- Each week the owner reviews that log. Anything that recurs or matters becomes a FIRE intent in .specs-fire/intents, with the real pairs as acceptance examples: 'these must not merge', 'these must merge'.
+- Each fixed case is added to the dedup test suite and the gate's examples, so the next release is checked against it.
+- The flag is only removed once the owner signs off on a clean week. After that, the weekly sample keeps running as a standing check.
+
+The rule is that an observation isn't finished until it's either closed as harmless or turned into an intent with a real example attached. A Slack message or a note doesn't count."</div>
+    <p class="fb"><strong>Feedback:</strong> The kill-switch/ticket split is decided by the same asymmetry established in Question 1, carried to an operational rule — consistency across five scenario types is itself evidence of a principle rather than recall. Reusing the dry-run baseline as the production detector means pre-ship evidence was not discarded. Undo usage is a signal almost nobody instruments. Letting on-call pull the switch without approval applies the Q4 criteria in the direction that speeds safe actions up. <strong>Coverage note:</strong> evidence here is feature-level only; alerting design, on-call practice and release learning across the product were not probed.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 13 · Reflection</span><span class="qt">The weakest practice in day-to-day work</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">Which of these practices is weakest in how you currently work day to day, and what would it take to fix it? Not the most important in theory — the one with the biggest gap between what you described and what actually happens on a normal Tuesday when you're busy. Be honest about the obstacle.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">The weakest one is traceability for small, urgent fixes.
+
+For planned features I do follow the flow: an intent, work items, a FIRE run, a walkthrough, and the run closed with a handoff. The city picker went through it properly. But when something small breaks, like a logo issue or a UI glitch, I skip all of that. I fix it directly and commit it as 'fixed logo issue' or 'fixed-issue', with no work item, no acceptance criteria, no walkthrough, and often no test showing it fails without the fix. My last few commits are exactly that.
+
+The cost shows up later. The spec and the code drift apart without anyone noticing, and I end up running whole reconciliation intents (traceability gap closure, re-checking the PRD against the code that actually runs) to catch up after the fact. That's the traceability gap I described in Question 8, created by me in small pieces. There's some artifact mess too: duplicate 'work-items 2' and 'brief 2' folders that nobody cleaned up.
+
+The obstacle, honestly: when I'm busy and the fix takes five minutes, writing an intent and running the planner feels heavier than the fix itself, so I skip it. I tell myself it's too small to matter, and one at a time that's true. Added up, it isn't.
+
+What it would take to fix:
+- A lightweight path instead of none: a 'quick fix' template of three lines (what was wrong, what 'fixed' means, how I checked it), stored with the FIRE artifacts. It should take two minutes, not twenty.
+- A guard that doesn't depend on my discipline: a PR template or CI check that requires either a work-item ID or a 'quick-fix:' note with a reason, so an untraced change is visible instead of silent.
+- A test with every bug fix, even a small one, so the same bug can't quietly come back.
+- A short regular reconciliation (fifteen minutes every week or two) instead of big catch-up intents, plus cleaning up the duplicate artifact folders.
+
+The point is to make the right thing cheaper than skipping it, because on a busy Tuesday I'll always pick the cheaper option</div>
+    <p class="fb"><strong>Feedback:</strong> Checkable, and it checks out — the repository's recent history is <code>fixed-issue</code>, <code>logo issue fixed</code>, <code>fixed logo issue</code>, followed by <code>docs(trace): re-check the PRD against the code that actually runs</code>, which is the cleanup for the first three. "That's the traceability gap I described in Question 8, created by me in small pieces" is an accurate self-diagnosis, and "one at a time that's true; added up, it isn't" correctly explains why this discipline fails: each individual skip is genuinely justified, so the wrong call is never obvious in the moment. The proposed fixes target cost rather than ignorance, which matches the real obstacle.</p>
+  </div>
+</div>
+
+<div class="qa">
+  <div class="qh"><span class="tag">Question 14 · Closing</span><span class="qt">Sequencing the fix, and an observable success signal</span></div>
+  <div class="body">
+    <p class="lbl">Question</p>
+    <p class="q">Of the four fixes you listed, which do you do first — and what would tell you a month from now that it actually worked? The sequencing reason, and a signal you could genuinely observe rather than a feeling that things improved.</p>
+    <p class="lbl">Answer</p>
+    <div class="a">First: the guard, meaning a PR template plus a CI check that fails unless the PR has a work-item ID or a 'quick-fix:' note with what was wrong, what fixed means, and how I checked it.
+
+Why that one first: the other three fixes all depend on me remembering to do them on a busy day, which is exactly what fails now. The guard is the only one that works without my discipline. It also brings the quick-fix template in with it, because the note it asks for is that template. And it makes every untraced change visible and countable, which gives me the data to judge everything else. Tests for every fix and regular reconciliation come next, once I can see where the gaps are.
+
+What would show it worked a month from now: run git log and the merged PR list for the month and count. Close to 100% of merged changes carry either a work-item ID or a quick-fix note with a 'how I checked' line, compared with today, where my last three commits had neither. A second signal: the regular reconciliation finds few or no changes that can't be traced to an intent, and I haven't needed another big catch-up traceability intent. If untraced commits are still getting through, the guard has a hole, and that's the first thing to fix</div>
+    <p class="fb"><strong>Feedback:</strong> Correct sequencing, for the right reason: the chosen intervention is the only one that does not route through the thing just identified as unreliable. Noting that the guard carries the quick-fix template in with it — the note CI demands <em>is</em> the template — yields two fixes from one, delivered at the moment of friction. The success signal is countable and has a stated baseline, and the failure branch turns a disappointing result into a specific next action. No gaps identified.</p>
+  </div>
+</div>
+
+<p style="font-size:14px;color:var(--muted)"><strong>Unanswered questions:</strong> none. All 14 questions and the single follow-up received a response.</p>
+
+<h2>Feedback and gap analysis</h2>
+
+<h3>What the evidence consistently shows</h3>
+<ul>
+  <li><strong>One principle, applied across unrelated problems.</strong> The cost-asymmetry argument first appeared in Question 1 — a wrong merge hides a real event and nobody complains, a missed duplicate is visible and harmless — and then determined the merge threshold (Q1a), the agent's autonomy boundary during an incident (Q4), the gate's PASS conditions (Q6), and the kill-switch rule in production (Q12). Reasoning that transfers across five scenario types is the clearest signal in this assessment that it is understood rather than recalled.</li>
+  <li><strong>Evidence is demanded in a form that can fail.</strong> Tests must fail when the change is reverted (Q5). The generated client is regenerated and compared rather than taken on trust (Q8). Undo is exercised on staging before ship (Q6). A terminal command yields exit codes and logs; an agent instruction yields files on disk (Q9). In each case a claim was converted into something observable.</li>
+  <li><strong>The agent's own output is treated as the attack surface.</strong> Reviewing the test diff as carefully as the code (Q5), checking whether acceptance criteria were edited after approval (Q8), and tracing the diff back to criteria as well as forward (Q8) all address the same class of failure: work that looks correct because the thing defining "correct" was changed.</li>
+  <li><strong>Project knowledge is used rather than recited.</strong> CITY_ALIAS_GROUPS and the deliberate read-side resolution (Q2), the Fixtureville-only fixture trap (Q5), and the fact that <code>/fire-plan</code> is not the installed command here (Q9) are all specific to this repository and were raised unprompted.</li>
+  <li><strong>Accurate self-assessment.</strong> The Question 13 answer identifies a real pattern, names the obstacle honestly as cost rather than ignorance, and is corroborated by the project's own commit history.</li>
+</ul>
+
+<h3>Gaps and open edges</h3>
+<ul>
+  <li><strong>Product decisions surfacing late in a plan (Q3).</strong> "It warns, never blocks" is a product rule that appeared at unit 3 rather than in the unit 0 decision. It was the right call, but a decision made in passing mid-plan carries the same risk he identified for the clash definition itself: being quietly re-decided downstream by whoever builds the next slice.</li>
+  <li><strong>Operations evidence is narrow (Q12).</strong> Everything demonstrated was feature-scoped — one flag, one dry-run baseline, one weekly sample. Alerting thresholds and ownership, on-call practice, and learning carried across releases rather than within one were not probed and remain unassessed.</li>
+  <li><strong>The execution gap is the live one, and it is self-identified (Q13).</strong> The methods described are not in dispute; whether they survive a busy Tuesday for small fixes is. The named cost — periodic reconciliation intents to recover traceability after the fact, plus uncleaned duplicate artifact folders — is already being paid.</li>
+  <li><strong>Not assessed by design.</strong> This was an interview. It measures explanation and judgment; it does not observe the participant actually running a FIRE planning session, reviewing a real agent PR, or operating an incident. Those would require a different method.</li>
+</ul>
+
+<h2>Prioritized improvement areas</h2>
+
+<h3><span class="pri p1">Priority 1</span> Close the small-fix traceability gap with a structural guard</h3>
+<p>This is the participant's own first choice and the sequencing reason is sound: every other fix depends on remembering to do it on a busy day, which is precisely what fails.</p>
+<ul>
+  <li>Add a PR template plus a CI check that fails unless the PR carries a work-item ID <em>or</em> a <code>quick-fix:</code> note with three fields — what was wrong, what "fixed" means, how it was checked.</li>
+  <li>Keep the note to two minutes. The guard only works if the compliant path is cheaper than the evasive one.</li>
+  <li>Measure at one month: the share of merged changes carrying either marker, against the current baseline of three consecutive commits carrying neither. If untraced commits still land, find the hole before adding anything else.</li>
+  <li>Clean up the duplicate <code>work-items 2</code> / <code>brief 2</code> artifact folders in the same pass, so the reconciliation starts from a clean state.</li>
+</ul>
+
+<h3><span class="pri p2">Priority 2</span> Attach a failing test to every bug fix, including small ones</h3>
+<p>This follows directly from the Question 5 standard — a test that cannot fail proves nothing — but is currently applied to planned work and skipped on quick fixes, which is where regressions actually recur.</p>
+<ul>
+  <li>Make "a test that fails without this fix" a line in the quick-fix note, so the guard from Priority 1 carries it.</li>
+  <li>For fixes where a test genuinely isn't worth it, require that choice to be stated rather than silent — the same HOLD-versus-REVISE distinction applied at commit scale.</li>
+</ul>
+
+<h3><span class="pri p2">Priority 2</span> Move passing product decisions up into the decision unit</h3>
+<ul>
+  <li>When decomposing, make unit 0 enumerate <em>every</em> product rule the later units will otherwise invent: not just the definition (what counts as a clash) but the behaviour (warn vs block, hide vs flag) and the limits (what a cap counts, per Question 11).</li>
+  <li>A useful test: if a slice's implementer could reasonably choose differently and no one would notice, it belongs in unit 0.</li>
+</ul>
+
+<h3><span class="pri p3">Priority 3</span> Broaden operational practice beyond the single-feature loop</h3>
+<ul>
+  <li>Define alert thresholds and their owners up front, as part of the gate rather than after ship — the merge-spike alert in Question 6 is the right shape; extend it to who receives it and what they are expected to do.</li>
+  <li>Carry learning across releases, not only within one: the weekly observation log already proposed becomes more valuable if its recurring themes feed a periodic review rather than one feature's intents.</li>
+</ul>
+
+<h3><span class="pri p3">Priority 3</span> Write down the transferable rules so they outlive the author</h3>
+<p>Several rules stated here are reusable and currently exist only in the participant's head: the cost-asymmetry test for setting thresholds, the context rule (include what the agent cannot discover and would get wrong expensively), the four criteria for human-owned decisions, and the evidence standard split by command kind. Adding these to <code>.specs-fire/standards</code> would make them reach agent runs and other engineers, exactly as proposed for domain terms in Question 11.</p>
+
+<h2>Summary and recommendation</h2>
+
+<p><strong>Overall: 9.9 / 10 — Ready</strong>, at 100% weighted coverage across all nine SpecsMD-mode dimensions, from 15 attempted questions with none unanswered.</p>
+
+<p>The participant demonstrates a coherent and transferable model of AI-assisted delivery rather than familiarity with its vocabulary. The strongest evidence is not any single answer but the consistency between them: a cost-asymmetry argument introduced to set a dedup threshold reappears, unprompted and correctly adapted, as an autonomy boundary, a release gate, and an on-call rule. Verification is held to a standard that can actually fail — tests that must break when the change is reverted, artifacts on disk rather than agent assurances, regenerated clients compared rather than trusted. Human decision boundaries are derived from criteria (irreversible, reaches people outside the system, a trade-off rather than a question with a right answer, someone must be answerable) rather than recited as a list, and applied in both directions: slowing irreversible actions down, and explicitly letting reversible ones happen fast.</p>
+
+<p>On the SpecsMD material specifically, he explains the role split by its purpose — no agent both defines the work and judges its own result — grounds it in the repository's actual <code>.specs-fire</code> artifacts, and is candid where the installed flow diverges from the canonical diagram. His traceability review is bidirectional and begins with whether the spec itself was amended, which is the check that protects all the others. He distinguished the two spec ecosystems by their artifacts and named the silent failures of mixing them.</p>
+
+<p><strong>The recommendation is therefore not more learning on this material.</strong> The understanding is at the top of the rubric and additional study would be low-yield. The gap, which he identified himself and the repository's commit history confirms, is between that understanding and what happens under time pressure on small changes. That is a systems problem, not a knowledge problem, and his own diagnosis is correct: the right thing must be made cheaper than skipping it. Priority 1 above is the whole recommendation in practice — one structural guard, measured against a real baseline in a month.</p>
+
+<p><strong>Human oversight required:</strong> none specific to this participant's judgment, which is the point of the <em>Ready</em> mark. The oversight that remains is the oversight he himself argued for: a reviewer other than the builder at the quality gate, a product owner on decisions that trade competing goods, and an accountable person on the decision to ship. Those are properties of the process, not compensations for the assessed individual.</p>
+
+<div class="note">
+  <strong>Scope of this result.</strong> Formative readiness estimate, not a certification, and not a measurement of day-to-day execution. Scored only on evidence observed in this session. The score is an estimate with one decimal, not a precise instrument; the <em>Ready</em> mark reflects demonstrated reasoning and should be read together with the self-identified execution gap recorded in Question 13. Operations evidence rests on a single scenario and is rated for coverage accordingly.
+</div>
+
+<footer class="doc">
+  AI-DLC Readiness Assessment · SpecsMD mode · Generated 22 November 2026 · Participant answers reproduced verbatim · Assessed dimensions: 9 of 9 · Not assessed: none
+</footer>
+
+</div>
+</body>
+</html>

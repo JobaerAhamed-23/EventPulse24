@@ -1,0 +1,378 @@
+<title>The Gate Is the Product</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: one full-height slide at a time; a fixed rail at the foot carries position and controls. */
+:root{
+  --ink:#070b10; --raise:#0e151d; --card:#121b24; --edge:rgba(142,181,192,.16);
+  --text:#e9eff3; --muted:#8ba0ac; --dim:#5f7580;
+  --pulse:#3ddac4; --signal:#f2a93b; --alarm:#ff6f6f; --violet:#9f8df5;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-weight:300;overflow:hidden}
+*,*::before,*::after{box-sizing:border-box}
+
+#deck{height:100%;display:flex;flex-direction:column}
+.stage{flex:1;min-height:0;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.slide.on{display:flex}
+.inner{
+  width:100%;max-width:1180px;margin:0 auto;flex:1;
+  display:flex;flex-direction:column;gap:clamp(.9rem,2vh,1.6rem);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(1.4rem,4vh,3rem);
+}
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--pulse);display:flex;align-items:center;gap:.65rem;
+}
+.eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--edge),transparent)}
+h1{
+  font-family:var(--display);font-weight:700;line-height:1.04;text-wrap:balance;
+  font-size:clamp(1.8rem,4.4vw,3.3rem);letter-spacing:-.02em;margin:.35rem 0 0;
+}
+h1 em{font-style:normal;color:var(--pulse)}
+.deck-sub{color:var(--muted);font-size:clamp(.92rem,1.5vw,1.1rem);max-width:62ch;line-height:1.5}
+
+/* ── slide 1 ── */
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1rem,2.5vw,2.2rem);align-items:start;flex:1}
+.idcard{background:var(--raise);border:1px solid var(--edge);border-left:3px solid var(--pulse);border-radius:3px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.9rem}
+.idrow{display:flex;flex-direction:column;gap:.18rem}
+.idrow dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.idrow dd{margin:0;font-size:.98rem;color:var(--text);line-height:1.45}
+.idrow dd small{display:block;color:var(--muted);font-size:.84rem;margin-top:.15rem}
+.expect{background:linear-gradient(180deg,rgba(242,169,59,.09),transparent);border:1px solid rgba(242,169,59,.28);border-radius:3px;padding:1.05rem 1.2rem}
+.expect .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
+.expect blockquote{margin:.5rem 0 0;font-family:var(--display);font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.3;font-weight:500}
+.expect p{margin:.7rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.55}
+.statline{display:flex;flex-wrap:wrap;gap:.45rem}
+.stat{background:var(--card);border:1px solid var(--edge);border-radius:2px;padding:.5rem .7rem;flex:1 1 7rem;min-width:0}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.stat span{font-size:.68rem;color:var(--dim);letter-spacing:.07em;text-transform:uppercase}
+
+/* ── slide 2: phase rail + mapping ── */
+.rail{display:flex;gap:.3rem;flex-wrap:wrap}
+.ph{flex:1 1 7rem;min-width:0;background:var(--card);border:1px solid var(--edge);border-top:2px solid var(--pulse);border-radius:2px;padding:.45rem .55rem}
+.ph.lite{border-top-color:var(--dim);opacity:.55}
+.ph b{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.ph span{font-family:var(--display);font-size:.82rem;font-weight:500}
+.maps{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;flex:1}
+.map{background:var(--raise);border:1px solid var(--edge);border-radius:3px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.map h3{margin:0;font-family:var(--display);font-size:.95rem;font-weight:600;display:flex;align-items:baseline;gap:.5rem}
+.map h3 i{font-style:normal;font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pulse)}
+.map p{margin:0;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.map code,.mono{font-family:var(--mono);font-size:.78em;color:var(--text);background:rgba(61,218,196,.1);padding:.05em .34em;border-radius:2px;word-break:break-word}
+.map.wide{grid-column:1/-1;border-left:3px solid var(--violet)}
+.map.wide h3 i{color:var(--violet)}
+.loop{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.15rem}
+.loop span{font-family:var(--mono);font-size:.7rem;background:var(--card);border:1px solid var(--edge);padding:.2rem .5rem;border-radius:2px;color:var(--text)}
+.loop span.gate{border-color:rgba(242,169,59,.5);color:var(--signal)}
+.loop i{font-style:normal;color:var(--dim);font-size:.7rem}
+
+/* ── slide 3: challenges ── */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;flex:1}
+.ch{background:var(--raise);border:1px solid var(--edge);border-radius:3px;padding:.85rem .95rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.ch--a{border-top:2px solid var(--alarm)}
+.ch--b{border-top:2px solid var(--signal)}
+.ch--c{border-top:2px solid var(--pulse)}
+.ch .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ch h3{margin:0;font-family:var(--display);font-size:1.02rem;font-weight:600;line-height:1.25;text-wrap:balance}
+.ch p{margin:0;font-size:.82rem;line-height:1.52;color:var(--muted)}
+.ch .punch{margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--edge);font-size:.82rem;line-height:1.45;color:var(--text)}
+.ch .punch b{color:var(--pulse);font-weight:600}
+.scoreflip{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.74rem}
+.scoreflip .was{color:var(--dim);text-decoration:line-through}
+.scoreflip .now{color:var(--alarm);font-weight:700}
+.scoreflip .fix{color:var(--pulse);font-weight:700}
+.quote{color:var(--pulse);font-family:var(--display);font-size:.9rem;line-height:1.38;font-weight:500}
+.turn{background:linear-gradient(90deg,rgba(61,218,196,.1),transparent);border-left:3px solid var(--pulse);padding:.75rem 1rem;border-radius:0 3px 3px 0}
+.turn b{font-family:var(--display);font-size:clamp(.98rem,1.8vw,1.22rem);font-weight:600;display:block;line-height:1.3}
+.turn span{color:var(--muted);font-size:.86rem;display:block;margin-top:.25rem;line-height:1.5}
+
+/* ── slide 4 ── */
+.out{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(.8rem,2vw,1.6rem);flex:1}
+.built{background:var(--raise);border:1px solid var(--edge);border-radius:3px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.6rem}
+.built h3,.learn h3{margin:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.built p{margin:0;font-size:.86rem;line-height:1.55;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.28rem}
+.chips span{font-family:var(--mono);font-size:.66rem;border:1px solid var(--edge);border-radius:2px;padding:.2rem .42rem;color:var(--muted)}
+.learn{display:flex;flex-direction:column;gap:.45rem}
+.lesson{display:flex;gap:.65rem;align-items:flex-start;background:var(--card);border:1px solid var(--edge);border-radius:3px;padding:.6rem .8rem}
+.lesson .k{font-family:var(--mono);font-size:.62rem;color:var(--pulse);padding-top:.22rem;flex:none}
+.lesson b{font-family:var(--display);font-size:.93rem;font-weight:600;display:block;line-height:1.3}
+.lesson span{font-size:.8rem;color:var(--muted);line-height:1.45;display:block;margin-top:.12rem}
+.closing{text-align:center;font-family:var(--display);font-size:clamp(1rem,2.1vw,1.45rem);font-weight:500;line-height:1.35;color:var(--text);padding:.7rem 0 0;border-top:1px solid var(--edge);text-wrap:balance}
+.closing em{font-style:normal;color:var(--signal)}
+
+/* ── rail ── */
+#rail{
+  flex:none;display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--edge);
+  background:var(--raise);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.5rem;
+}
+#rail .brand{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+#dots{display:flex;gap:.3rem;margin-left:auto}
+#dots button{width:2rem;height:.28rem;border:0;border-radius:2px;background:var(--card);cursor:pointer;padding:0}
+#dots button[aria-current="true"]{background:var(--pulse)}
+#dots button:focus-visible,.nav:focus-visible{outline:2px solid var(--pulse);outline-offset:2px}
+.nav{background:var(--card);border:1px solid var(--edge);color:var(--text);border-radius:2px;width:2rem;height:1.8rem;cursor:pointer;font-size:.85rem;line-height:1}
+.nav:disabled{opacity:.3;cursor:default}
+#count{font-family:var(--mono);font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+@media (max-width:860px){
+  .hero-grid,.out{grid-template-columns:1fr}
+  .cards,.maps{grid-template-columns:1fr}
+  body{overflow:auto}
+  html,body{height:auto}
+  #deck{height:auto;min-height:100%}
+  .stage{position:static;min-height:0}
+  .slide{position:static;display:none}
+  .slide.on{display:flex}
+  #rail{position:sticky;bottom:0;z-index:5;padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slide.on .inner>*{animation:rise .34s ease-out both}
+  .slide.on .inner>*:nth-child(2){animation-delay:.04s}
+  .slide.on .inner>*:nth-child(3){animation-delay:.08s}
+  .slide.on .inner>*:nth-child(4){animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<div id="deck">
+<div class="stage">
+
+<!-- ───────────────────── 1 ───────────────────── -->
+<section class="slide on" aria-label="Starting point">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">01 — Starting point</p>
+      <h1>I thought AI would write the code. I was wrong about <em>which part was hard</em>.</h1>
+    </div>
+
+    <div class="hero-grid">
+      <div style="display:flex;flex-direction:column;gap:.8rem;min-width:0">
+        <dl class="idcard">
+          <div class="idrow"><dt>Who</dt><dd>Jobaer Ahamed — Software Engineer II<small>A backend developer by training: Python, with Django as my specialism. On this project I worked as a <strong>delivery engineer</strong> — taking full responsibility for a feature end to end, across backend, frontend and testing, and carrying it to done with AI agents alongside me.</small></dd></div>
+          <div class="idrow"><dt>The problem I picked</dt><dd>Your events live in two worlds that never meet.<small>One calendar holds what you committed to — meetings, a birthday, a wedding. The rest of the world — concerts, meetups, government programmes — lives in feeds that know nothing about it. So nothing can answer the only question that matters: <strong>does this clash with something I already care about?</strong></small></dd></div>
+          <div class="idrow"><dt>What I set out to build</dt><dd><strong>EventPulse24</strong> — one timeline where personal and public events sit together and can collide.<small>Sources in four formats are collected and deduplicated into a shared catalog, then merged with your own calendar into a single conflict-aware timeline and a daily Pulse Digest. <strong>A calendar stores. This had to reason.</strong></small></dd></div>
+        </dl>
+        <div class="statline">
+          <div class="stat"><b>60</b><span>requirements written</span></div>
+          <div class="stat"><b>45</b><span>in the MVP scope</span></div>
+          <div class="stat"><b>3</b><span>months, start to here</span></div>
+        </div>
+      </div>
+
+      <div class="expect">
+        <span class="tag">What I expected on day one</span>
+        <blockquote>“AI writes the code. I review it. This is a weekend.”</blockquote>
+        <p>I expected speed to be the whole benefit — that my job would shrink to typing prompts and accepting diffs, and that the planning documents would be ceremony I'd skip once the real work started.</p>
+        <p style="color:var(--signal)">Every one of those assumptions turned out to be backwards. The documents became the product. The gates became where I did my actual work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── 2 ───────────────────── -->
+<section class="slide" aria-label="My AI-DLC journey">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">02 — My AI-DLC journey</p>
+      <h1>Every phase left an artifact I could be <em>held to</em>.</h1>
+    </div>
+
+    <div class="rail">
+      <div class="ph"><b>01</b><span>Intent</span></div>
+      <div class="ph"><b>02</b><span>Inception</span></div>
+      <div class="ph"><b>03</b><span>Requirements</span></div>
+      <div class="ph"><b>04</b><span>Design</span></div>
+      <div class="ph"><b>05</b><span>Construction</span></div>
+      <div class="ph"><b>06</b><span>Testing</span></div>
+      <div class="ph lite"><b>07</b><span>Deployment</span></div>
+    </div>
+
+    <div class="maps">
+      <div class="map">
+        <h3><i>Inception</i> Three strategy passes before a line of code</h3>
+        <p>Brainstorming → product brief → design-thinking, innovation and blue-ocean passes, each reconciled back into the brief rather than left as a side document.</p>
+      </div>
+      <div class="map">
+        <h3><i>Requirements</i> A PRD that argues with itself in public</h3>
+        <p>60 FRs, 45 in MVP. Nine numbered amendments — <span class="mono">A-1</span> … <span class="mono">A-25</span> — each recorded with its reason. Requirements changed; they never changed <em>silently</em>.</p>
+      </div>
+      <div class="map">
+        <h3><i>Design</i> 42 mockups, each tagged to its FR</h3>
+        <p>Desktop and mobile HTML mockups plus named component entries in <span class="mono">DESIGN.md</span> and <span class="mono">EXPERIENCE.md</span>, so every screen points back at the requirement it serves.</p>
+      </div>
+      <div class="map">
+        <h3><i>Architecture</i> A spine, enforced by the build</h3>
+        <p><span class="mono">ARCHITECTURE-SPINE.md</span>: 15 capability rows, 21 architecture decisions. 21 import contracts fail CI when the layering is broken — the diagram cannot drift from the code.</p>
+      </div>
+
+      <div class="map wide">
+        <h3><i>Construction</i> 23 intents → 57 runs → one work item at a time</h3>
+        <div class="loop">
+          <span>intent brief</span><i>→</i><span>work item</span><i>→</i><span>plan</span><span class="gate">⟡ I approve</span><i>→</i><span>build</span><i>→</i><span>review report</span><i>→</i><span>test report</span><i>→</i><span>walkthrough</span><span class="gate">⟡ item closes</span>
+        </div>
+        <p>Nothing was written before I approved a plan, and nothing closed without a review report, a test report and a walkthrough in the repository. Each item ran in <span class="mono">confirm</span> mode (I check every gate) or <span class="mono">validate</span> mode (it proceeds, I check the result) — <strong>and I chose which, per item, based on how much I understood about it.</strong></p>
+      </div>
+
+      <div class="map">
+        <h3><i>Testing</i> The suite is the gate, not the afterthought</h3>
+        <p><strong>9,091</strong> backend and <strong>2,957</strong> frontend tests at HEAD. 39 mutations injected, 39 caught — proof the tests actually assert, rather than merely run.</p>
+      </div>
+      <div class="map">
+        <h3><i>How AI actually helped</i></h3>
+        <p>Not as a faster typist. As the thing that <strong>read every document back to me</strong> — PRD against architecture against mockups against the running code — and refused to let me call something done because I remembered deciding it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── 3 ───────────────────── -->
+<section class="slide" aria-label="Challenges and discoveries">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">03 — Challenges &amp; discoveries</p>
+      <h1>Three times the process told me something I <em>did not want to hear</em>.</h1>
+    </div>
+
+    <div class="cards">
+      <article class="ch ch--a">
+        <span class="n">Challenge 01 — design phase · September</span>
+        <h3>The design system that couldn't be enforced.</h3>
+        <p>I wrote <span class="mono">DESIGN.md</span> and <span class="mono">EXPERIENCE.md</span> <em>before</em> a single mockup existed. Then one audit of one landing page came back with <strong>30 issues</strong>.</p>
+        <p class="quote">“Most were <strong>enforcement failures</strong> — the rules existed in the spine, the mockup didn't honour them.”</p>
+        <p>“Ration the glow” never said what must <em>not</em> glow. So every new mockup re-interpreted it, and every one was defensible.</p>
+        <div class="scoreflip"><span class="was">30 issues</span><span>→</span><span class="fix">9 checkable rules</span></div>
+        <p class="punch">So I fixed <b>the spine, not the page</b> — +3 lines in DESIGN.md, +6 in EXPERIENCE.md, each one something you can check a file against, then run as a pre-commit checklist. <b>A rule an agent can't check is a rule it will quietly break.</b></p>
+      </article>
+
+      <article class="ch ch--b">
+        <span class="n">Challenge 02 — testing · November</span>
+        <h3>12,000 passing tests, and the real feed still broke it.</h3>
+        <p>Everything ran on recorded fixtures, so CI was perfectly green. Then I pointed Browse at a <strong>real Eventbrite Dhaka feed</strong>.</p>
+        <p>The feed writes the city two ways — <span class="mono">Dhaka</span> and <span class="mono">ঢাকা</span> — which the domain keyed as two separate cities. Half of Dhaka's events were invisible under a heading that named Dhaka.</p>
+        <p class="punch">The obvious fix — normalise the spelling on ingest — would have <b>dropped events entirely</b>, because venue matching fingerprints the feed's own spelling. It had to be reconciled on the read side. <b>Fixtures prove the code; only the world proves the product.</b></p>
+      </article>
+
+      <article class="ch ch--c">
+        <span class="n">Challenge 03 — construction · every item</span>
+        <h3>The tests that could not fail.</h3>
+        <p>A green suite proves the code does what it does. It does not prove the tests <em>notice</em> when it stops. So every work item had to survive deliberate sabotage — break the code, and the suite must go red.</p>
+        <p>The survivors found real blindness. A precedence rule — <em>cancelled beats sold-out</em> — that lived only in a <strong>comment</strong>, because no test had ever rendered a card with both facts at once. A test asserting <span class="mono">exists()</span> after the call, true whether or not the code did anything. A test that <strong>hung instead of failing</strong>, holding the test database open for 30 minutes. And conflict-restoring code proven to restore nothing — deleted, not kept.</p>
+        <p class="quote">“Mutation 1 survived the first draft of the suite, and that is the most useful thing in this report.”</p>
+        <div class="scoreflip"><span class="was">1 comment</span><span>→</span><span class="fix">6 tests</span></div>
+        <p class="punch">At HEAD: <b>39 mutations, 39 caught, 0 survived.</b> I stopped asking whether the tests pass and started asking <b>whether they can fail.</b></p>
+      </article>
+    </div>
+
+    <div class="turn">
+      <b>What I wanted vs. what happened: I wanted AI to write code faster. What actually changed the outcome was AI holding me to what I had already written down.</b>
+      <span>The value didn't arrive in the construction phase. It arrived at the gates — where a document and the running code were put side by side and the difference was not negotiable.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── 4 ───────────────────── -->
+<section class="slide" aria-label="Outcome and learning">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">04 — Outcome &amp; learning</p>
+      <h1>I stopped shipping features. I started shipping <em>claims I can defend</em>.</h1>
+    </div>
+
+    <div class="out">
+      <div class="built">
+        <h3>What I finally built</h3>
+        <p><strong>EventPulse24</strong> — a working event-intelligence platform. Sources in four formats (JSON-LD, RSS, ICS, API) are fetched on a scheduled loop, deduplicated into one catalog, then personalised into a Pulse Digest with multi-tier reminders, a conflict-aware timeline, source transparency and a Pro tier.</p>
+        <div class="chips">
+          <span>Django</span><span>Celery + beat</span><span>Postgres 18 + pgvector</span><span>Redis</span><span>Next.js</span><span>TypeScript</span><span>Playwright</span><span>Docker Compose</span>
+        </div>
+        <p style="margin-top:.2rem">Ports-and-adapters throughout: with <span class="mono">ADAPTER_MODE=fake</span> the whole stack — AI, embeddings, billing, calendar — runs with no API keys, so the test suite is deterministic and anyone can start it in one command.</p>
+        <div class="statline" style="margin-top:auto">
+          <div class="stat"><b>294</b><span>commits</span></div>
+          <div class="stat"><b>12,048</b><span>tests passing</span></div>
+          <div class="stat"><b>57</b><span>governed runs</span></div>
+        </div>
+      </div>
+
+      <div class="learn">
+        <h3>What applying AI-DLC taught me</h3>
+        <div class="lesson"><span class="k">01</span><div><b>A rule you can't check is a rule that gets broken.</b><span>Not maliciously — plausibly. Every re-reading of “ration the glow” was defensible. A specification earns its keep only when a file can be held against it.</span></div></div>
+        <div class="lesson"><span class="k">02</span><div><b>Green is a claim, not a fact.</b><span>Fixtures prove the code; only a real source proves the product. And a suite that cannot fail is not evidence — it is decoration.</span></div></div>
+        <div class="lesson"><span class="k">03</span><div><b>The gate is where the engineering happens.</b><span>Approving a plan costs ten minutes. Reviewing the wrong implementation costs a day. I moved my attention to the front of the work.</span></div></div>
+        <div class="lesson"><span class="k">04</span><div><b>Write the guarantee, not the feature.</b><span>I asked for a city picker and got a dropdown. I wrote “the stored city is never silently rewritten” and got 11 work items and a <span class="mono">422</span>.</span></div></div>
+        <div class="lesson"><span class="k">05</span><div><b>AI amplifies the rigour you already have.</b><span>Including its absence. Given a vague prompt it produces plausible work fast — which is how a rule ends up living in a comment and a test ends up unable to fail.</span></div></div>
+      </div>
+    </div>
+
+    <p class="closing">What I do differently now: I open with the <em>guarantee</em>, not the ticket — and I verify against what <em>runs</em>, not against what I meant.</p>
+  </div>
+</section>
+
+</div>
+
+<nav id="rail">
+  <span class="brand">EventPulse24 — AI-DLC journey</span>
+  <span id="dots" role="tablist" aria-label="Slides"></span>
+  <button class="nav" id="prev" aria-label="Previous slide">‹</button>
+  <span id="count">01 / 04</span>
+  <button class="nav" id="next" aria-label="Next slide">›</button>
+</nav>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=document.getElementById('dots');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var count=document.getElementById('count');
+  var i=0;
+  var labels=['Starting point','AI-DLC journey','Challenges','Outcome'];
+
+  slides.forEach(function(s,n){
+    var b=document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label',labels[n]);
+    b.addEventListener('click',function(){go(n);});
+    dots.appendChild(b);
+  });
+  var tabs=[].slice.call(dots.children);
+
+  function pad(n){return n<10?'0'+n:''+n;}
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    tabs.forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false');});
+    count.textContent=pad(i+1)+' / '+pad(slides.length);
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    var on=slides[i]; if(on){on.scrollTop=0;}
+    try{window.scrollTo(0,0);}catch(e){}
+  }
+  prev.addEventListener('click',function(){go(i-1);});
+  next.addEventListener('click',function(){go(i+1);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){e.preventDefault();go(0);}
+    else if(e.key==='End'){e.preventDefault();go(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'){
+      var el=document.documentElement;
+      if(!document.fullscreenElement&&el.requestFullscreen){el.requestFullscreen().catch(function(){});}
+      else if(document.exitFullscreen){document.exitFullscreen().catch(function(){});}
+    }
+  });
+  go(0);
+})();
+</script>
