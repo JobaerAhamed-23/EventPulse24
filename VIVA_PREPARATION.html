@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventPulse24 — Viva Preparation</title>
+<style>
+  :root{
+    --surface-paper:#0A0A0B;
+    --surface-raised:#121214;
+    --surface-sunken:#08080A;
+    --ink-primary:#F2F2F4;
+    --ink-muted:#9A9AA2;
+    --ink-faint:#6A6A72;
+    --accent-terracotta:#FF6A47;
+    --accent-terracotta-dim:#C4502B;
+    --warn-amber:#8A5A1C;
+    --ok-green:#3F8F5C;
+    --line:#232327;
+    --line-strong:#33333A;
+    --type-family-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --type-family-mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sidebar-w:300px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--surface-paper);color:var(--ink-primary);
+    font-family:var(--type-family-body);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-terracotta);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- layout ---------- */
+  .wrap{display:flex;min-height:100vh}
+  .sidebar{
+    width:var(--sidebar-w);flex:0 0 var(--sidebar-w);border-right:1px solid var(--line);
+    background:var(--surface-sunken);padding:28px 20px 60px;position:sticky;top:0;
+    height:100vh;overflow-y:auto;
+  }
+  .sidebar h1{
+    font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;
+    color:var(--ink-primary);font-weight:600;
+  }
+  .sidebar .sub{font-size:12.5px;color:var(--ink-faint);margin:0 0 22px;line-height:1.5}
+  .sidebar nav a{
+    display:block;padding:5px 10px;margin:1px 0;border-radius:6px;font-size:13.5px;
+    color:var(--ink-muted);border-left:2px solid transparent;
+  }
+  .sidebar nav a:hover{background:var(--surface-raised);color:var(--ink-primary);text-decoration:none}
+  .sidebar nav a.l2{padding-left:22px;font-size:12.5px;color:var(--ink-faint)}
+  .sidebar nav a.top{margin-top:12px;font-weight:600;color:var(--ink-primary);font-size:13px;
+    letter-spacing:.04em;text-transform:uppercase}
+  .main{flex:1;min-width:0;padding:56px 64px 140px;max-width:1080px}
+
+  /* ---------- typography ---------- */
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px;font-weight:650;letter-spacing:-.02em}
+  h2{
+    font-size:25px;margin:72px 0 20px;font-weight:620;letter-spacing:-.015em;
+    padding-top:26px;border-top:1px solid var(--line);
+  }
+  h3{font-size:19px;margin:44px 0 14px;font-weight:600;color:var(--ink-primary)}
+  h4{font-size:16px;margin:30px 0 10px;font-weight:600;color:var(--ink-muted);
+    text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+  p{margin:0 0 16px}
+  ul,ol{margin:0 0 18px;padding-left:24px}
+  li{margin:5px 0}
+  li>p{margin:0 0 8px}
+  strong{font-weight:640;color:#fff}
+  hr{border:0;border-top:1px solid var(--line);margin:56px 0}
+
+  /* ---------- blocks ---------- */
+  code{
+    font-family:var(--type-family-mono);font-size:.855em;background:var(--surface-raised);
+    border:1px solid var(--line);border-radius:5px;padding:1.5px 5px;color:#E6B89C;
+    white-space:nowrap;
+  }
+  pre{
+    background:var(--surface-sunken);border:1px solid var(--line);border-left:3px solid var(--accent-terracotta);
+    border-radius:8px;padding:16px 18px;overflow-x:auto;margin:0 0 22px;
+  }
+  pre code{background:none;border:0;padding:0;color:var(--ink-primary);white-space:pre;
+    font-size:12.5px;line-height:1.6}
+  blockquote{
+    margin:0 0 22px;padding:14px 20px;background:rgba(255,106,71,.055);
+    border-left:3px solid var(--accent-terracotta);border-radius:0 8px 8px 0;color:var(--ink-primary);
+  }
+  blockquote p:last-child{margin:0}
+  blockquote em{color:var(--ink-muted)}
+
+  /* ---------- tables ---------- */
+  .tw{overflow-x:auto;margin:0 0 26px;border:1px solid var(--line);border-radius:9px}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  th{
+    background:var(--surface-raised);text-align:left;padding:11px 14px;font-weight:600;
+    font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted);
+    border-bottom:1px solid var(--line-strong);white-space:nowrap;
+  }
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-primary)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:rgba(255,255,255,.018)}
+  td code{white-space:normal}
+
+  /* ---------- checklist ---------- */
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:26px;position:relative;margin:7px 0}
+  .check li::before{
+    content:"";position:absolute;left:0;top:5px;width:14px;height:14px;
+    border:1.5px solid var(--line-strong);border-radius:3px;
+  }
+
+  .callout{
+    border:1px solid var(--line);border-left:3px solid var(--warn-amber);
+    background:rgba(138,90,28,.07);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 24px;
+  }
+  .callout p:last-child{margin:0}
+  .callout strong{color:#E8B96A}
+  blockquote.callout{border-left-color:var(--warn-amber)}
+  .callout .lbl{
+    display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:#C79340;margin-bottom:7px;font-weight:600;
+  }
+  .lede{
+    font-size:19px;line-height:1.6;color:var(--ink-primary);border-left:3px solid var(--accent-terracotta);
+    padding-left:20px;margin:0 0 40px;
+  }
+  .hero{padding-bottom:8px;margin-bottom:12px}
+  .hero .kicker{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-terracotta);
+    margin:0 0 14px;font-weight:600;
+  }
+  .hero .dek{font-size:17px;color:var(--ink-muted);max-width:70ch;margin:14px 0 0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 40px}
+  .stat{
+    border:1px solid var(--line);background:var(--surface-raised);border-radius:9px;
+    padding:12px 16px;min-width:112px;
+  }
+  .stat .n{font-size:24px;font-weight:680;color:var(--accent-terracotta);line-height:1.1;
+    font-variant-numeric:tabular-nums}
+  .stat .l{font-size:11.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .q{border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:0 0 18px;
+    background:var(--surface-raised)}
+  .q .q-t{font-weight:640;color:#fff;margin:0 0 10px;font-size:16.5px}
+  .q .q-a{color:var(--ink-muted)}
+  .q .q-a p:last-child{margin:0}
+  .toc-inline{columns:2;column-gap:36px;font-size:14px}
+
+  .topbar{
+    position:fixed;top:0;right:0;left:var(--sidebar-w);z-index:20;
+    display:flex;justify-content:flex-end;gap:8px;padding:10px 24px;
+    background:rgba(10,10,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .topbar button{
+    background:var(--surface-raised);border:1px solid var(--line-strong);color:var(--ink-muted);
+    border-radius:7px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  }
+  .topbar button:hover{color:var(--ink-primary);border-color:var(--accent-terracotta)}
+
+  @media (max-width:960px){
+    .sidebar{display:none}
+    .main{padding:64px 22px 100px;max-width:none}
+    .topbar{left:0}
+    .toc-inline{columns:1}
+  }
+  @media print{
+    .sidebar,.topbar{display:none}
+    .main{padding:0;max-width:none}
+    body{background:#fff;color:#111;font-size:11pt}
+    h2{page-break-before:always;border:0}
+    .q,.callout,.tw,pre{page-break-inside:avoid}
+    a{color:#111}
+    code{background:#f2f2f2;color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button onclick="window.print()">Print / PDF</button>
+</div>
+<div class="wrap">
+  <aside class="sidebar">
+    <h1>EventPulse24</h1>
+    <p class="sub">Viva preparation — AI-DLC, BMAD, SPECsmd/FIRE, terminology &amp; where it lives in the repo.</p>
+    <nav id="nav"><a class="top" href="#0-the-one-minute-answer-memorise-this-verbatim">0. The one-minute answer (memorise this verbatim)</a>
+<a class="top" href="#1-ai-dlc-what-it-is-and-how-you-actually-applied-it">1. AI-DLC — what it is and how you actually applied it</a>
+<a class="l2" href="#1-1-what-ai-dlc-means">1.1 What AI-DLC means</a>
+<a class="l2" href="#1-2-your-seven-ai-dlc-phases-and-where-each-one-landed">1.2 Your seven AI-DLC phases, and where each one landed</a>
+<a class="l2" href="#1-3-the-three-things-ai-dlc-actually-taught-you-your-own-findings">1.3 The three things AI-DLC actually taught you (your own findings)</a>
+<a class="top" href="#2-bmad-the-thinking-half">2. BMAD — the thinking half</a>
+<a class="l2" href="#2-1-what-bmad-is">2.1 What BMAD is</a>
+<a class="l2" href="#2-2-the-bmad-artifact-chain-and-where-each-link-is">2.2 The BMAD artifact chain, and where each link is</a>
+<a class="l2" href="#2-3-the-prd-your-requirements-authority">2.3 The PRD — your requirements authority</a>
+<a class="l2" href="#2-4-the-strategy-passes-bmad-cis-what-they-actually-contributed">2.4 The strategy passes (BMAD-CIS) — what they actually contributed</a>
+<a class="l2" href="#2-5-the-reconcile-files-your-best-evidence-that-bmad-was-used-properly">2.5 The reconcile files — your best evidence that BMAD was used properly</a>
+<a class="l2" href="#2-6-epics-stories-the-honest-gap-answer-this-well">2.6 Epics & Stories — the honest gap (answer this well)</a>
+<a class="l2" href="#2-7-the-ux-two-spine-model-a-clean-answer-if-asked-about-design">2.7 The UX two-spine model — a clean answer if asked about design</a>
+<a class="l2" href="#2-8-the-v6-shims-a-trap-and-the-right-answer">2.8 The v6-shims — a trap, and the right answer</a>
+<a class="top" href="#3-specsmd-fire-the-building-half">3. SPECsmd / FIRE — the building half</a>
+<a class="l2" href="#3-1-what-specsmd-fire-is">3.1 What SPECsmd / FIRE is</a>
+<a class="l2" href="#3-2-the-fire-phase-step-artifact-flow">3.2 The FIRE phase → step → artifact flow</a>
+<a class="l2" href="#3-3-the-three-execution-modes-and-their-checkpoints">3.3 The three execution modes and their checkpoints</a>
+<a class="l2" href="#3-4-run-scope-and-why-yours-grew">3.4 Run scope — and why yours grew</a>
+<a class="l2" href="#3-5-the-anatomy-of-your-fire-artifacts">3.5 The anatomy of your FIRE artifacts</a>
+<a class="l2" href="#3-6-the-state-machine-discipline-the-part-that-proves-it-s-a-system">3.6 The state machine discipline — the part that proves it's a system</a>
+<a class="l2" href="#3-7-your-fire-numbers-count-them-yourself-they-re-verifiable">3.7 Your FIRE numbers (count them yourself, they're verifiable)</a>
+<a class="l2" href="#3-8-the-cross-session-handoff-ai-dlc-s-continuity-mechanism">3.8 The cross-session handoff — AI-DLC's continuity mechanism</a>
+<a class="top" href="#4-traceability-the-thing-that-proves-the-two-methods-agree">4. Traceability — the thing that proves the two methods agree</a>
+<a class="l2" href="#4-1-the-generator">4.1 The generator</a>
+<a class="l2" href="#4-2-the-three-id-namespaces">4.2 The three ID namespaces</a>
+<a class="l2" href="#4-3-the-matrix-three-sections">4.3 The matrix — three sections</a>
+<a class="l2" href="#4-4-the-matrix-s-honesty-your-best-what-would-you-do-differently-answer">4.4 The matrix's honesty — your best "what would you do differently" answer</a>
+<a class="l2" href="#4-5-the-chain-end-to-end">4.5 The chain, end to end</a>
+<a class="l2" href="#4-6-the-a-3-a-25-defect-the-single-best-find-a-real-bug-story">4.6 The A-3 → A-25 defect — the single best "find a real bug" story</a>
+<a class="l2" href="#4-7-the-three-binding-mechanisms-why-the-seam-between-bmad-and-fire-holds">4.7 The three binding mechanisms (why the seam between BMAD and FIRE holds)</a>
+<a class="top" href="#5-terminology-the-glossary-the-examiner-may-test">5. Terminology — the glossary the examiner may test</a>
+<a class="l2" href="#5-1-the-terms-you-asked-about-explained-plainly">5.1 The terms you asked about, explained plainly</a>
+<a class="l2" href="#5-2-the-memlog-one-of-the-most-distinctive-things-you-did">5.2 The memlog — one of the most distinctive things you did</a>
+<a class="l2" href="#5-3-the-spec-kernel-and-its-companions-with-the-honest-caveat">5.3 The SPEC kernel and its companions — with the honest caveat</a>
+<a class="l2" href="#the-honest-caveat-say-this-yourself">⚠️ The honest caveat — say this yourself</a>
+<a class="top" href="#6-the-engineering-where-the-method-meets-the-code">6. The engineering: where the method meets the code</a>
+<a class="l2" href="#6-1-the-paradigm-quote-it">6.1 The paradigm (quote it)</a>
+<a class="l2" href="#6-2-the-layer-cake-where-each-layer-lives">6.2 The layer cake — where each layer lives</a>
+<a class="l2" href="#6-3-the-21-ads-pick-the-ones-you-can-explain">6.3 The 21 ADs — pick the ones you can explain</a>
+<a class="l2" href="#ad-3-public-and-personal-data-are-schema-separated-adopted">AD-3 — Public and personal data are schema-separated [ADOPTED]</a>
+<a class="l2" href="#6-4-ad-3-in-the-code-where-to-point">6.4 AD-3 in the code — where to point</a>
+<a class="l2" href="#6-5-ad-2-ad-19-in-the-code">6.5 AD-2 / AD-19 in the code</a>
+<a class="l2" href="#6-6-the-three-pure-domain-modules-to-actually-be-able-to-read">6.6 The three pure domain modules to actually be able to read</a>
+<a class="l2" href="#6-7-the-system-context-diagram-memorise-it-explains-everything">6.7 The system context diagram (memorise — it explains everything)</a>
+<a class="l2" href="#6-8-the-browserapi-path-a-nice-concrete-detail">6.8 The browser→API path (a nice concrete detail)</a>
+<a class="l2" href="#6-9-your-frontend-surface-map">6.9 Your frontend surface map</a>
+<a class="l2" href="#6-10-the-ci-gates-your-quality-bar-in-one-table">6.10 The CI gates (your quality bar, in one table)</a>
+<a class="l2" href="#6-11-the-constitution-your-policy-layer">6.11 The constitution — your policy layer</a>
+<a class="top" href="#7-likely-viva-questions-your-answers">7. Likely viva questions → your answers</a>
+<a class="l2" href="#7-1-methodology-questions">7.1 Methodology questions</a>
+<a class="l2" href="#7-2-engineering-questions">7.2 Engineering questions</a>
+<a class="l2" href="#7-3-trap-questions">7.3 Trap questions</a>
+<a class="top" href="#8-quick-file-path-index">8. Quick file-path index</a>
+<a class="top" href="#9-revision-checklist-the-night-before">9. Revision checklist (the night before)</a></nav>
+  </aside>
+  <main class="main" id="main">
+<div class="hero"><p class="kicker">Viva preparation</p><h1 id="eventpulse24-viva-preparation-guide">EventPulse24 — Viva Preparation Guide</h1></div>
+<div class="stats"><div class="stat"><div class="n">23</div><div class="l">Intents</div></div><div class="stat"><div class="n">251</div><div class="l">Work items</div></div><div class="stat"><div class="n">57</div><div class="l">Runs</div></div><div class="stat"><div class="n">45</div><div class="l">MVP FRs traced</div></div><div class="stat"><div class="n">21</div><div class="l">Arch. decisions</div></div><div class="stat"><div class="n">12,048</div><div class="l">Tests</div></div></div>
+<p class="lede">Everything below was read out of the repository — not written from memory. If an examiner asks you to prove a claim, the file path is right there.</p>
+<blockquote><p><strong>What this is:</strong> a single document to revise before your viva. It covers <strong>AI-DLC</strong>, <strong>BMAD</strong>, <strong>SPECsmd / FIRE</strong>, the <strong>SDLC / DDL / terminology</strong> the examiner is likely to ask about, and — critically — <strong>exactly where each concept lives in your EventPulse24 repository</strong>, with file paths you can open and quote.</p>
+<p><strong>How to use it:</strong> Section 0 is the one-minute answer. Sections 1–4 are the deep material. Section 5 is the terminology table. Section 6 is the file-path map. Section 7 is the likely-question bank. Section 8 is your &quot;what I&#x27;d do differently&quot;.</p>
+<p><strong>Every fact in this document was read out of your repo, not invented.</strong> If an examiner asks &quot;prove it&quot;, the path is right there.</p></blockquote>
+<hr>
+<h2 id="0-the-one-minute-answer-memorise-this-verbatim">0. The one-minute answer (memorise this verbatim)</h2>
+<blockquote><p><strong>EventPulse24</strong> is an event-discovery and conflict-awareness platform. Your events live in two worlds that never meet: a personal calendar, and public feeds of concerts, meetups and programmes. Nothing could answer the only question that matters — <em>does this clash with something I already care about?</em></p>
+<p>I built it as a <strong>Django modular monolith</strong> (API runtime + worker runtime) with a <strong>Next.js</strong> frontend, on <strong>PostgreSQL 18 + pgvector</strong>, using <strong>ports-and-adapters</strong> at every external edge.</p>
+<p>I ran it with <strong>AI-DLC</strong>, using <strong>BMAD</strong> for the thinking half and <strong>SPECsmd / FIRE</strong> for the building half:</p>
+<ul><li><strong>BMAD</strong> → brainstorming, three strategy passes, product brief, <strong>PRD</strong> (60 FRs, 45 in MVP), <strong>architecture spine</strong> (21 ADs), <strong>UX</strong> (two spines + 42 mockups).</li><li><strong>SPECsmd / FIRE</strong> → <strong>23 intents → 251 work items → 57 runs</strong>, each run producing a plan, a test report, a review report and a walkthrough — all in the repo.</li><li><strong>Traceability</strong> → a matrix scoring all 45 MVP FRs against design, architecture and <strong>running code at file:line resolution</strong>.</li></ul>
+<p>The number I&#x27;m proudest of isn&#x27;t the feature count — it&#x27;s that <strong>39 mutations were injected into the test suite and 39 were caught</strong>, because a green suite only proves the code does what it does; it doesn&#x27;t prove the tests notice when it stops.</p></blockquote>
+<hr>
+<h2 id="1-ai-dlc-what-it-is-and-how-you-actually-applied-it">1. AI-DLC — what it is and how you actually applied it</h2>
+<h3 id="1-1-what-ai-dlc-means">1.1 What AI-DLC means</h3>
+<p><strong>AI-DLC = AI Development Life Cycle.</strong> The idea: an AI agent can write code quickly, but code written without a specification is code nobody can defend. So the <em>specification and gates</em> become the bottleneck, not the typing. The lifecycle shifts effort <strong>to the front</strong>:</p>
+<pre><code>Traditional SDLC:  Plan → Code → Test → Review → Ship
+AI-DLC:            Specify → Gate → Generate → Verify → Ship
+                             ↑                      ↑
+                    human approves          human verifies</code></pre>
+<p><strong>The one-line thesis you should say out loud:</strong></p>
+<blockquote><p><em>&quot;AI didn&#x27;t make me a faster typist. It became the thing that read every document back to me — PRD against architecture against mockups against the running code — and refused to let me call something done because I remembered deciding it.&quot;</em></p></blockquote>
+<p>This is verbatim from your own <code>presentation/ai-dlc-journey.html</code>. Use it.</p>
+<h3 id="1-2-your-seven-ai-dlc-phases-and-where-each-one-landed">1.2 Your seven AI-DLC phases, and where each one landed</h3>
+<p>Your presentation defines seven phases. Each left an <strong>artifact in the repository</strong> — that is what makes it AI-DLC rather than &quot;I used an AI chatbot&quot;.</p>
+<div class="tw"><table><thead><tr><th>Phase</th><th>What happened</th><th>Artifact (open this)</th></tr></thead><tbody><tr><td><strong>01 Intent</strong></td><td>Picked the problem: two event worlds that never meet</td><td><code>presentation/ai-dlc-journey.html</code> §01</td></tr><tr><td><strong>02 Inception</strong></td><td>Brainstorming + 3 strategy passes, each reconciled back into the brief</td><td><code>_bmad-output/brainstorming/</code>, <code>innovation-strategy-2026-08-19.md</code>, <code>blue-ocean-strategy-2026-08-19.md</code>, <code>design-thinking-2026-08-19.md</code></td></tr><tr><td><strong>03 Requirements</strong></td><td>PRD that argues with itself: 60 FRs, 45 MVP, numbered amendments A-1…A-25</td><td><code>_bmad-output/planning-artifacts/prds/prd-EventPulse24-2026-08-19/prd.md</code></td></tr><tr><td><strong>04 Design</strong></td><td>42 mockups each self-tagged to its FR; two design spines</td><td><code>.../ux-designs/ux-EventPulse24-2026-08-23/</code></td></tr><tr><td><strong>05 Architecture</strong></td><td>A spine with 21 ADs, enforced by 21 import contracts in CI</td><td><code>.../architecture/architecture-EventPulse24-2026-09-04/ARCHITECTURE-SPINE.md</code></td></tr><tr><td><strong>06 Construction</strong></td><td>23 intents → 57 runs → one work item at a time</td><td><code>.specs-fire/intents/</code>, <code>.specs-fire/runs/</code></td></tr><tr><td><strong>07 Testing</strong></td><td>12,048 tests; 39 mutations injected, 39 caught</td><td><code>backend/tests/</code>, <code>frontend/tests/</code>, <code>frontend/e2e/</code></td></tr></tbody></table></div>
+<h3 id="1-3-the-three-things-ai-dlc-actually-taught-you-your-own-findings">1.3 The three things AI-DLC actually taught you (your own findings)</h3>
+<p>These are the highest-value viva answers because they are <strong>reflective</strong>, not descriptive.</p>
+<p><strong>Lesson 1 — &quot;A rule you can&#x27;t check is a rule that gets broken.&quot;</strong> You wrote DESIGN.md and EXPERIENCE.md before a single mockup existed. Then one audit of one landing page came back with <strong>30 issues</strong>, and most were <em>enforcement failures</em> — the rule existed in the spine, but the mockup didn&#x27;t honour it. &quot;Ration the glow&quot; never said what must <strong>not</strong> glow, so every new mockup re-interpreted it, and every re-interpretation was defensible. → <strong>Fix:</strong> 30 issues became <strong>9 checkable rules</strong> (+3 lines in DESIGN.md, +6 in EXPERIENCE.md), each runnable as a pre-commit checklist. <code>frontend/tests/contrast.test.ts</code> and <code>frontend/tests/architecture.test.ts</code> enforce them.</p>
+<p><strong>Lesson 2 — &quot;Green is a claim, not a fact.&quot;</strong> Everything ran on recorded fixtures, so CI was perfectly green. Then you pointed Browse at a <strong>real Eventbrite Dhaka feed</strong> — and it broke. The feed writes the city two ways (&quot;Dhaka&quot; and &quot;ঢাকা&quot;), which the domain keyed as two separate cities. <strong>Half of Dhaka&#x27;s events were invisible under a heading that named Dhaka.</strong> → The obvious fix (normalise the spelling on ingest) would have <strong>dropped events entirely</strong>, because venue matching fingerprints the feed&#x27;s own spelling. It had to be reconciled on the <strong>read side</strong>. → <em>&quot;Fixtures prove the code; only the world proves the product.&quot;</em></p>
+<p><strong>Lesson 3 — &quot;A suite that cannot fail is decoration.&quot;</strong> Every work item had to survive <strong>deliberate sabotage</strong>. The survivors found real blindness:</p>
+<ul><li>a precedence rule (cancelled beats sold-out) that lived <strong>only in a comment</strong>, because no test had ever rendered a card with both facts at once → <strong>1 comment → 6 tests</strong></li><li>a test asserting <code>exists()</code> after the call — true whether or not the code did anything</li><li>a test that <strong>hung</strong> instead of failing, holding the test DB open for 30 minutes</li><li>conflict-restoring code proven to restore nothing — deleted, not kept</li></ul>
+<p>→ At HEAD: <strong>39 mutations, 39 caught, 0 survived.</strong> Probe: <code>.specs-fire/runs/run-eventpulse24-057/mutation/mutation_probe.py</code></p>
+<p><strong>Lesson 4 — &quot;Write the guarantee, not the feature.&quot;</strong> You asked for a city picker and got a dropdown. You wrote <em>&quot;the stored city is never silently rewritten&quot;</em> and got <strong>11 work items and a 422</strong>. This is the single most useful sentence for an examiner, because it shows you understand what an AI agent actually needs from a human: <strong>a falsifiable invariant, not a ticket.</strong></p>
+<p><strong>Lesson 5 — &quot;AI amplifies the rigour you already have — including its absence.&quot;</strong> Given a vague prompt it produces plausible work fast, which is exactly how a rule ends up living in a comment and a test ends up unable to fail.</p>
+<hr>
+<h2 id="2-bmad-the-thinking-half">2. BMAD — the thinking half</h2>
+<h3 id="2-1-what-bmad-is">2.1 What BMAD is</h3>
+<p><strong>BMAD = Breakthrough Method for Agile AI-Driven Development.</strong> It is a <em>ceremony-based</em> methodology for AI-assisted development: a fixed chain of artefacts, each produced by a named agent persona, each reviewed before the next begins.</p>
+<p><strong>Your install:</strong> BMAD <strong>v6.11.0</strong>, 2026-08-18, at <code>_bmad/</code>. Config: <code>_bmad/config.toml</code> (installer-managed, &quot;treat as read-only&quot;) + per-module <code>_bmad/{core,bmm,cis,tea,bmb}/config.yaml</code>. <strong>No <code>bmad.yaml</code></strong> — the format is TOML + YAML.</p>
+<p><strong>Modules you actually have:</strong> <code>core</code>, <code>bmm</code> (Build <em>Method</em> Module), <code>cis</code> (Creative Intelligence Suite), <code>tea</code> (Test Architecture), <code>bmb</code> (Build Module), <code>bmad-loop</code>.</p>
+<p><strong>The 8 agent personas</strong> live in <code>_bmad/config.toml</code>. Three of them signed real documents in your repo:</p>
+<div class="tw"><table><thead><tr><th>Persona</th><th>Module</th><th>What it produced in your repo</th></tr></thead><tbody><tr><td><strong>Victor</strong> — Disruptive Innovation Oracle</td><td>cis</td><td><code>innovation-strategy-2026-08-19.md</code> (signed in the doc)</td></tr><tr><td><strong>Maya</strong> — Design Thinking Maestro</td><td>cis</td><td><code>design-thinking-2026-08-19.md</code> (IDEO 5-phase)</td></tr><tr><td><strong>Carson</strong> — Brainstorming Specialist</td><td>bmm</td><td><code>_bmad-output/brainstorming/</code></td></tr></tbody></table></div>
+<blockquote><p><strong>Collision to be ready for:</strong> &quot;Maya&quot; is <em>both</em> the design-thinking agent persona <strong>and</strong> your end-user persona (&quot;Maya, 32 — the Overwhelmed Professional&quot;). If an examiner notices, say so yourself — it shows you read your own artifacts.</p></blockquote>
+<h3 id="2-2-the-bmad-artifact-chain-and-where-each-link-is">2.2 The BMAD artifact chain, and where each link is</h3>
+<div class="tw"><table><thead><tr><th>BMAD stage</th><th>Your artifact</th><th>Path</th><th>Status</th></tr></thead><tbody><tr><td>Brainstorm</td><td>2 sessions, 119 memlog entries, 8 techniques</td><td><code>_bmad-output/brainstorming/</code></td><td>✅</td></tr><tr><td>Product Brief</td><td><code>brief.md</code> (282 lines)</td><td><code>_bmad-output/planning-artifacts/briefs/brief-EventPulse360-2026-08-19/</code></td><td>✅</td></tr><tr><td>PRD</td><td><code>prd.md</code> (1764 lines, 18 sections)</td><td><code>.../prds/prd-EventPulse24-2026-08-19/</code></td><td>✅</td></tr><tr><td>PRD Review</td><td>validation / structure / prose lenses</td><td>same folder, <code>review-*.md</code></td><td>✅</td></tr><tr><td>Architecture</td><td><code>ARCHITECTURE-SPINE.md</code> (21 ADs) + 4 review lenses</td><td><code>.../architecture/architecture-EventPulse24-2026-09-04/</code></td><td>✅</td></tr><tr><td>UX Design</td><td><code>DESIGN.md</code> (486) + <code>EXPERIENCE.md</code> (1267) + 42 mockups</td><td><code>.../ux-designs/ux-EventPulse24-2026-08-23/</code></td><td>✅</td></tr><tr><td><strong>Epics / Stories</strong></td><td>—</td><td>—</td><td>❌ <strong>never run</strong> — see §2.6</td></tr><tr><td>Sprint Planning / Dev / Retrospective</td><td>replaced by FIRE runs</td><td><code>.specs-fire/runs/</code></td><td>⚠️ different method</td></tr></tbody></table></div>
+<h3 id="2-3-the-prd-your-requirements-authority">2.3 The PRD — your requirements authority</h3>
+<p><code>_bmad-output/planning-artifacts/prds/prd-EventPulse24-2026-08-19/prd.md</code></p>
+<p><strong>18 sections.</strong> The ones an examiner will probe:</p>
+<div class="tw"><table><thead><tr><th>§</th><th>Section</th><th>Why it matters</th></tr></thead><tbody><tr><td>§1</td><td>Vision</td><td><em>&quot;the calm intelligence layer above all event sources&quot;</em></td></tr><tr><td>§2</td><td>Target User</td><td>JTBD (UJ-1…UJ-6), personas, non-users</td></tr><tr><td>§3</td><td><strong>Glossary</strong> (~30 terms)</td><td><strong>Binding</strong> — downstream must use these words verbatim</td></tr><tr><td>§4</td><td>Features</td><td><strong>FR-1 … FR-60</strong> (45 MVP, 15 deferred)</td></tr><tr><td>§5</td><td>Non-Goals</td><td>Explicit, with <em>Locked Product Principles</em></td></tr><tr><td>§6</td><td>MVP Scope</td><td>In / Out for months 0–6</td></tr><tr><td>§7</td><td>Success Metrics</td><td>SM-1…SM-18 + <strong>counter-metrics</strong> + decision gates</td></tr><tr><td>§8–10</td><td>Open Questions / Assumptions / Constraints</td><td>Compliance, privacy, <strong>AI cost</strong>, SLAs, incident response</td></tr><tr><td>§11</td><td>Cross-Cutting NFRs</td><td>Performance, security, reliability, observability, <strong>a11y</strong>, i18n</td></tr><tr><td>§12–18</td><td>Why Now, Aesthetic &amp; Tone, IA, Monetization, Platform, Risks, Refs</td><td></td></tr></tbody></table></div>
+<p><strong>Three PRD mechanisms worth naming out loud:</strong></p>
+<ol><li><strong>The Glossary is a contract.</strong> PRD §3: <em>&quot;Downstream artifacts (UX, Architecture, Epics, Stories) MUST use these terms exactly. Introducing a synonym is a discipline violation.&quot;</em> The Architecture Spine repeats it: <em>&quot;Terminology is not ours to choose.&quot;</em> → This is <strong>why</strong> your PRD→Architecture→UX chain is traceable. It&#x27;s a contract, not a convention.</li></ol>
+<ol><li><strong>Amendments, not rewrites.</strong> The PRD was amended <strong>A-1 … A-25</strong>, each recorded in the frontmatter <em>and</em> in every document it touches. <em>Exemplar:</em> <strong>A-8</strong> lifted FR-32 (Timeline) and FR-33 (Conflicts) from Phase 2 into MVP — and the PRD, spine, DESIGN.md, EXPERIENCE.md and the mockups all carry A-8. <em>Exemplar:</em> <strong>A-23</strong> — the traceability matrix found FR-20, FR-28, FR-49, FR-55 had <strong>shipped without a design</strong>, so A-23 added the missing design artifacts <em>describing what was already built</em> — <strong>without changing a single requirement</strong>, and recorded two as-built divergences rather than silently adopting them. → <em>&quot;Requirements changed; they never changed silently.&quot;</em></li></ol>
+<ol><li><strong>Counter-metrics.</strong> SM-C1…SM-C6 — the metrics you must <strong>not</strong> optimise. This is a mature PRD move and examiners recognise it.</li></ol>
+<h3 id="2-4-the-strategy-passes-bmad-cis-what-they-actually-contributed">2.4 The strategy passes (BMAD-CIS) — what they actually contributed</h3>
+<p>Three parallel documents, all 2026-08-19:</p>
+<div class="tw"><table><thead><tr><th>File</th><th>Persona</th><th>Framework</th><th>Contribution to the PRD</th></tr></thead><tbody><tr><td><code>innovation-strategy-2026-08-19.md</code></td><td>Victor</td><td>JTBD + <strong>Force Field Analysis</strong></td><td>8 unmet jobs; 8 driving vs 8 restraining forces; hypotheses H1–H6</td></tr><tr><td><code>blue-ocean-strategy-2026-08-19.md</code></td><td>Kim &amp; Mauborgne</td><td><strong>ERRC grid</strong></td><td><em>&quot;Be the anti-Eventbrite — the calm intelligence layer&quot;</em></td></tr><tr><td><code>design-thinking-2026-08-19.md</code></td><td>Maya</td><td>IDEO 5-phase</td><td>Empathise→Define→Ideate→Prototype→Test; 24 How-Might-We questions</td></tr></tbody></table></div>
+<p><strong>The strategic bet, quoted:</strong></p>
+<blockquote><p><em>&quot;Eventbrite sells tickets; we save time. Meetup builds tribes; we curate experiences. Facebook Events sells engagement; we sell calm. Google Calendar stores time; we advise on it.&quot;</em></p></blockquote>
+<p><strong>Force Field verdict (this is the strategy that shaped the build):</strong> 8 driving forces (AI capability explosion = 10/10) vs 8 restraining forces (incumbent distribution moats = 10/10, cold start = 9/10). Enter through the <strong>lowest-restraining, highest-driving</strong> gap: <strong>public-event SEO discovery first</strong>, then expand to personal calendar unification as the defensible moat. → That is why <code>/browse</code> and the public event pages shipped early.</p>
+<p><strong>The ERRC grid</strong> — Eliminate ticketing infra, push-notification-as-primary, social feeds, organizer creation UI. Reduce onboarding steps, notification volume (90% less), manual entry. Raise trust, relevance precision, context awareness. Create the unified personal+public timeline, cross-platform continuity, predictive &quot;you&#x27;ll miss this&quot;, group-coordination intelligence.</p>
+<h3 id="2-5-the-reconcile-files-your-best-evidence-that-bmad-was-used-properly">2.5 The reconcile files — your best evidence that BMAD was used <em>properly</em></h3>
+<p>This is the part that separates &quot;I ran a tool&quot; from &quot;I applied a method&quot;, and it is very rare in student projects. Four reconcile files sit in the PRD folder:</p>
+<ul><li><code>reconcile-innovation.md</code> (138 lines)</li><li><code>reconcile-blue-ocean.md</code> (102 lines)</li><li><code>reconcile-brief.md</code> (131 lines)</li><li><code>reconcile-design-thinking.md</code> (195 lines)</li></ul>
+<p><strong>Each has the identical structure:</strong> <code>## 1. Gaps</code> → <code>## 2. Conflicts</code> → <code>## 3. Hypothesis Coverage Matrix</code> → <code>## 4. Recommended PRD Updates (Advisory — Not Rewriting)</code> → <code>## 5. Summary Verdict</code>.</p>
+<p><strong>Concrete findings — quote these:</strong></p>
+<div class="tw"><table><thead><tr><th>Finding</th><th>Detail</th></tr></thead><tbody><tr><td><strong>H2 has no PRD metric</strong></td><td>&quot;MISSING. No novelty-rate or audit metric in PRD §7.&quot; → 1/6 fully covered, 4/6 partial, 1/6 missing</td></tr><tr><td><strong>10× target disagreement</strong></td><td>Innovation says 100K MAU by M18; PRD SM-10 says <strong>1M</strong> — flagged as &quot;a real disagreement worth flagging&quot;</td></tr><tr><td><strong>Pricing softened</strong></td><td>Innovation asserts $4.99; PRD §15.2 downgrades to <code>[ASSUMPTION: $4.99–$7.99/mo range, open]</code></td></tr><tr><td><strong>H1 killed by design</strong></td><td>&quot;The PRD has already decided H1 by making it the design — there&#x27;s no A/B because Pulse Ping is the only path.&quot;</td></tr><tr><td><strong>Risk row missing</strong></td><td>Blue Ocean&#x27;s risk table had no &quot;user trust collapse&quot; row → <strong>fixed</strong>: PRD memlog records <em>&quot;Risk #11 user-trust collapse added&quot;</em></td></tr></tbody></table></div>
+<p><strong>The viva line:</strong> <em>&quot;Strategy was reconciled into the PRD — not left as a side document. The reconcile found a 10× disagreement between my innovation doc and my PRD, and a hypothesis with no metric. Both fed back in.&quot;</em></p>
+<h3 id="2-6-epics-stories-the-honest-gap-answer-this-well">2.6 Epics &amp; Stories — the honest gap (answer this well)</h3>
+<p><strong>There are no BMAD epics or stories in this repo.</strong> The skill was <em>installed</em> (<code>.agents/skills/bmad-create-epics-and-stories/</code>) but <strong>never invoked</strong>.</p>
+<p><strong>Your own traceability matrix says it outright</strong> — <code>_bmad-output/planning-artifacts/traceability/TRACEABILITY.md</code>, § Epic/Story Coverage:</p>
+<blockquote><p><em>&quot;— not yet created. No BMad epics or stories document exists anywhere under <code>_bmad-output/planning-artifacts/</code>. The closest equivalent is the FIRE work-item set under <code>.specs-fire/intents/*/work-items/</code>. Each FIRE work item carries its own acceptance criteria and is the unit the build actually plans against, so <strong>the intent structure and the PRD&#x27;s FR list are two views of the same requirements</strong> rather than one being a substitute for the other.&quot;</em></p></blockquote>
+<p><strong>Why it&#x27;s fine to say:</strong> FIRE&#x27;s work items <em>are</em> stories — but not in the classic &quot;As a… I want… so that…&quot; form. They are <strong>intent-scoped work items with FR-cited, design-token-cited, testable checkbox acceptance criteria</strong>, e.g. <code>.specs-fire/intents/timeline-and-conflicts/work-items/frontend-timeline.md</code>:</p>
+<blockquote><ul class="check"><li><strong>Desktop (<code>md+</code>)</strong>: a 7-column grid (<code>layout.timeline.grid</code>), Mon–Sun, header row of weekday + date in <code>Text.Meta</code>, today&#x27;s column marked with <code>Indicator.Today</code>; week navigator <code>←</code> / <code>Today</code> / <code>→</code> above it. The visible week lives in the URL (<code>?week=</code>), so reload, back and share keep it.</li><li><strong>Event-blocks</strong>: 2px left stripe (<code>warm.personal</code> / <code>cool.public</code>) <strong>and</strong> a visible &quot;Personal&quot; / &quot;Public event&quot; label; name and local time; <code>Indicator.Conflict</code> (6px amber, <code>aria-label=&quot;Schedule conflict&quot;</code>) when the API says so.</li></ul></blockquote>
+<p><strong>And what you&#x27;d do differently:</strong> <em>&quot;I&#x27;d run <code>bmad-create-epics-and-stories</code> so the PRD→story traceability is native rather than reconstructed. I had to build the bridge in the traceability matrix by hand.&quot;</em></p>
+<h3 id="2-7-the-ux-two-spine-model-a-clean-answer-if-asked-about-design">2.7 The UX two-spine model — a clean answer if asked about design</h3>
+<div class="tw"><table><thead><tr><th></th><th><strong>DESIGN.md</strong> (486 lines)</th><th><strong>EXPERIENCE.md</strong> (1267 lines)</th></tr></thead><tbody><tr><td>Answers</td><td><em>&quot;What does it look like?&quot;</em></td><td><em>&quot;What does it do and feel like?&quot;</em></td></tr><tr><td>Contains</td><td>Brand &amp; Style, Colors, <strong>Token Implementation Contract</strong>, Typography, Layout &amp; Spacing, Elevation, Shapes, <strong>Components</strong>, Do&#x27;s &amp; Don&#x27;ts</td><td>Foundation, <strong>IA</strong>, Voice &amp; Tone, Component Patterns, State Patterns, Interaction Primitives, <strong>Accessibility Floor</strong>, <strong>Key Flows 1–6</strong>, Anti-patterns, Responsive, Adaptive Density</td></tr><tr><td>Vocabulary</td><td><code>component.card.pulse.digest</code>, <code>color.accent.terracotta</code>, <code>{spacing.3}</code></td><td><code>Card.PulseDigest</code>, <code>Indicator.Conflict</code>, <code>Surface.Timeline</code></td></tr></tbody></table></div>
+<p>They cross-reference each other in frontmatter (<code>references.experience: EXPERIENCE.md</code>).</p>
+<p><strong>The token contract</strong> is the interesting bit — DESIGN.md § Token Implementation Contract exists so <em>&quot;engineering does not reach for a UI library&quot;</em>. Two rules an examiner will love:</p>
+<ol><li><strong>The terracotta rationing rule</strong> — <code>color.accent.terracotta</code> (<code>#FF6A47</code> dark / <code>#C4502B</code> light) is the <strong>only</strong> chromatic accent, with exactly <strong>five sanctioned uses</strong>: today indicator, primary CTA, verified-source badge, focus ring, and the Pulse Digest&#x27;s <em>+ Add personal event</em> quick-add.</li><li><strong>A self-caught WCAG failure</strong> — the light ambers were <code>#B8893D</code>/<code>#B8893A</code> at <strong>2.96:1</strong> against <code>color.surface.paper</code>, below the 3:1 WCAG 1.4.11 requires and far below the 4.5:1 of 1.4.3 — and <code>color.signal.warn</code> <strong>is</strong> text in seven places, so <em>every error message in the product</em> was a live text failure. Fixed to <code>#8A5A1C</code>. Enforced by <code>frontend/tests/contrast.test.ts</code>.</li></ol>
+<p><strong>Spine-wins rule (cite this):</strong> from the <code>timeline-and-conflicts</code> brief —</p>
+<blockquote><p><em>&quot;DESIGN.md and EXPERIENCE.md govern… where a mockup drifts from the spine, <strong>the spine wins</strong> (and the user is asked, as with the quick-add colour).&quot;</em></p></blockquote>
+<p>And a real recorded deviation from <code>digest-ranking-domain.md</code>:</p>
+<blockquote><p><em>&quot;The deprecated <code>ranking-algorithm-transparency-desktop.html</code> says &#x27;±0.02&#x27;; EXPERIENCE.md&#x27;s ≥0.10 governs under the spines-win rule. <strong>Record the deviation.</strong>&quot;</em></p></blockquote>
+<h3 id="2-8-the-v6-shims-a-trap-and-the-right-answer">2.8 The v6-shims — a trap, and the right answer</h3>
+<p><code>_bmad/core/v6-shims/README.md</code> and <code>_bmad/bmm/v6-shims/README.md</code> contain deprecated skill IDs like <code>bmad-quick-dev</code>, <code>bmad-dev-story</code>, <code>bmad-create-prd</code>.</p>
+<p><strong>Wrong answer:</strong> <em>&quot;Yes, I used old deprecated skills.&quot;</em> <strong>Right answer:</strong></p>
+<blockquote><p><em>&quot;The v6-shims are backward-compatibility forwarders that ship by default with BMAD 6.11 so external modules — tea, bmb, loop, gds — that still call the v6 skill IDs keep working. Each holds no logic of its own; it forwards to the replacement while pinning the legacy output contract. Removal rides the v7 cut, never a 6.x minor. So their presence is not a sign I used deprecated skills — the modern skills (<code>bmad-prd</code>, <code>bmad-architecture</code>, <code>bmad-review</code>, <code>bmad-build</code>, <code>bmad-deep-recon</code>) are the ones actually in use.&quot;</em></p></blockquote>
+<p>Also note: the bmm shim <strong>retains <code>bmad-create-story</code> and <code>bmad-dev-story</code> in full</strong> — which is why those skill directories exist in <code>.agents/skills/</code> even though no story was ever produced. That&#x27;s the mechanical reason for the §2.6 gap.</p>
+<hr>
+<h2 id="3-specsmd-fire-the-building-half">3. SPECsmd / FIRE — the building half</h2>
+<h3 id="3-1-what-specsmd-fire-is">3.1 What SPECsmd / FIRE is</h3>
+<p><strong>FIRE = Fast Intent-Run Engineering</strong> (<code>.specsmd/fire/README.md</code>):</p>
+<blockquote><p><em>&quot;A simplified AI-native development methodology.&quot;</em></p>
+<ul><li><strong>Hierarchy:</strong> Intent → Work Item → Run</li><li><strong>Checkpoints:</strong> 0–2 (<strong>adaptive</strong> based on complexity)</li><li><strong>Agents:</strong> Orchestrator, Planner, Builder</li></ul></blockquote>
+<p><strong>The three agents and their skills:</strong></p>
+<div class="tw"><table><thead><tr><th>Agent</th><th>Skills</th><th>Owns</th></tr></thead><tbody><tr><td><strong>Orchestrator</strong></td><td><code>project-init</code>, <code>route</code>, <code>status</code></td><td><code>state</code></td></tr><tr><td><strong>Planner</strong></td><td><code>intent-capture</code>, <code>work-item-decompose</code>, <code>design-doc-generate</code></td><td><code>intents</code>, <code>work-items</code>, <code>state</code></td></tr><tr><td><strong>Builder</strong></td><td><code>run-plan</code>, <code>run-execute</code>, <code>code-review</code>, <code>walkthrough-generate</code>, <code>run-status</code></td><td><code>runs</code>, <code>state</code></td></tr></tbody></table></div>
+<p>(Ownership map is literal — <code>.specsmd/fire/memory-bank.yaml</code> § <code>ownership</code>.)</p>
+<p><strong>The three entry points:</strong> <code>/specsmd-fire</code> (orchestrator), <code>/specsmd-fire-planner</code>, <code>/specsmd-fire-builder</code>.</p>
+<p><strong>The headline contrast with traditional method:</strong> <em>&quot;Unlike traditional methodologies with 10–26 checkpoints, FIRE uses adaptive checkpoints (0–2) based on work item complexity.&quot;</em> <strong>That&#x27;s the whole idea of AI-DLC in one line</strong> — the ceremony scales with risk.</p>
+<h3 id="3-2-the-fire-phase-step-artifact-flow">3.2 The FIRE phase → step → artifact flow</h3>
+<pre><code>A. INTENT      (Planner, intent-capture)   → brief.md
+B. DECOMPOSE   (Planner, work-item-decompose) → work-items/*.md
+C. DESIGN      (Planner, design-doc-generate) → *-design.md   [Checkpoint 1 — high complexity only]
+D. PLAN RUN    (Builder, run-plan)          → plan.md
+E. EXECUTE     (Builder, run-execute)       → code
+F. TEST        (run-execute step 6)         → test-report.md
+G. REVIEW      (Builder, code-review)       → review-report.md
+H. WALKTHROUGH (Builder, walkthrough-generate) → walkthrough.md</code></pre>
+<p><strong>Degrees of freedom shrink as you approach code</strong> — a lovely detail to mention:</p>
+<div class="tw"><table><thead><tr><th>Skill</th><th>Freedom</th><th>Why</th></tr></thead><tbody><tr><td><code>intent-capture</code></td><td><strong>HIGH</strong></td><td><em>&quot;creative, exploratory phase. Ask open-ended questions. Don&#x27;t constrain prematurely.&quot;</em></td></tr><tr><td><code>work-item-decompose</code></td><td><strong>MEDIUM</strong></td><td>Need to make it executable</td></tr><tr><td><code>design-doc-generate</code></td><td><strong>LOW</strong></td><td><em>&quot;Design doc MUST be approved before implementation&quot;</em></td></tr><tr><td><code>code-review</code></td><td><strong>LOW auto-fix / MEDIUM suggestions</strong></td><td>Auto-fix only mechanical, non-semantic changes</td></tr><tr><td><code>walkthrough-generate</code></td><td><strong>LOW</strong></td><td>Just document what happened</td></tr></tbody></table></div>
+<h3 id="3-3-the-three-execution-modes-and-their-checkpoints">3.3 The three execution modes and their checkpoints</h3>
+<div class="tw"><table><thead><tr><th>Mode</th><th>Checkpoints</th><th>Used when</th><th>What it means</th></tr></thead><tbody><tr><td><strong>autopilot</strong></td><td>0</td><td>low complexity</td><td>Direct execution, walkthrough generated after</td></tr><tr><td><strong>confirm</strong></td><td>1</td><td>medium</td><td>Plan shown → you confirm → execution</td></tr><tr><td><strong>validate</strong></td><td>2</td><td>high</td><td>Design doc review → plan confirmation → execution</td></tr></tbody></table></div>
+<p><strong>The autonomy-bias matrix</strong> shifts the complexity→mode threshold. Your project&#x27;s value: <code>autonomy_bias: balanced</code> (<code>.specs-fire/state.yaml</code>).</p>
+<div class="tw"><table><thead><tr><th>Raw complexity</th><th>autonomous</th><th><strong>balanced</strong></th><th>controlled</th></tr></thead><tbody><tr><td>low</td><td>autopilot</td><td>autopilot</td><td>confirm</td></tr><tr><td>medium</td><td>autopilot</td><td><strong>confirm</strong></td><td>validate</td></tr><tr><td>high</td><td>confirm</td><td><strong>validate</strong></td><td>validate</td></tr></tbody></table></div>
+<p><strong>Your own framing from the presentation:</strong> <em>&quot;Each item ran in confirm mode (I check every gate) or validate mode (it proceeds, I check the result) — and <strong>I chose which, per item, based on how much I understood about it</strong>.&quot;</em></p>
+<h3 id="3-4-run-scope-and-why-yours-grew">3.4 Run scope — and why yours grew</h3>
+<div class="tw"><table><thead><tr><th>Scope</th><th>Meaning</th></tr></thead><tbody><tr><td><code>single</code></td><td>One work item per run — most controlled</td></tr><tr><td><code>batch</code></td><td>Group items by mode, respect dependencies</td></tr><tr><td><code>wide</code></td><td>Maximum items per run, minimal interruption</td></tr></tbody></table></div>
+<p>Your runs <strong>001–018 were <code>single</code></strong>; later runs went <strong><code>wide</code></strong> (up to 15 items in one run). Your preference is <code>wide</code> (<code>state.yaml</code>), with history showing 8 <code>wide</code>, 2 <code>single</code>.</p>
+<p><strong>Critical distinction an examiner may probe:</strong> <em>&quot;Dependencies Mean Sequential Execution, NOT Separate Runs.&quot;</em> Dependent items execute <strong>sequentially within the SAME run</strong> — so a run is not a bag of parallel tasks, it&#x27;s an ordered chain with gates inside it.</p>
+<h3 id="3-5-the-anatomy-of-your-fire-artifacts">3.5 The anatomy of your FIRE artifacts</h3>
+<h4 id="the-intent-brief-specs-fire-intents-timeline-and-conflicts-brief-md">The intent brief — <code>.specs-fire/intents/timeline-and-conflicts/brief.md</code></h4>
+<pre><code>---
+id: timeline-and-conflicts
+title: Unified Timeline &amp; Conflict Review
+status: completed
+created: 2026-10-31
+completed_at: 2026-10-31T10:27:58.269Z
+---</code></pre>
+<p>Sections: <code>## Goal</code> · <code>## Users</code> · <code>## Problem</code> · <code>## Success Criteria</code> · <code>## Constraints</code> · <code>## Notes</code>.</p>
+<p>Real content:</p>
+<blockquote><p><strong>Goal:</strong> <em>&quot;Ship the two MVP surfaces Amendment A-8 lifted from Phase 2… the <strong>Unified Timeline</strong> at <code>/timeline</code> (FR-32) and the <strong>Conflict Review</strong> at <code>/conflicts</code> (FR-33).&quot;</em></p>
+<p><strong>Problem:</strong> <em>&quot;Conflicts can be detected but not reviewed. <code>ConflictPair</code> rows exist with <code>active</code>/<code>resolved</code>/<code>cleared_by_state_change</code>… yet no endpoint lists them.&quot;</em></p>
+<p><strong>Constraints:</strong> <em>&quot;<strong>AD-2 / AD-3</strong>: personal and catalog data are joined in the application layer, never by a cross-schema query&quot;</em>, <em>&quot;<strong>AD-19</strong>: the frontend reaches the API only through the generated client; new endpoints go through <code>make client</code>.&quot;</em></p>
+<p><strong>Notes:</strong> <em>&quot;<strong>Out of scope, later intents:</strong> <code>/browse</code>, the <code>/settings/*</code> routes…&quot;</em></p></blockquote>
+<h4 id="the-work-item-specs-fire-intents-timeline-and-conflicts-work-items-conflict-list-api-md">The work item — <code>.specs-fire/intents/timeline-and-conflicts/work-items/conflict-list-api.md</code></h4>
+<pre><code>---
+id: conflict-list-api
+title: The conflict list — every pair, both sides, by name
+intent: timeline-and-conflicts
+complexity: medium
+mode: confirm
+status: completed
+depends_on: []
+created: 2026-10-31
+run_id: run-eventpulse24-022
+completed_at: 2026-10-31T06:57:19.065Z
+---</code></pre>
+<p>Sections: <code>## Description</code> · <code>## Acceptance Criteria</code> · <code>## Technical Notes</code> · <code>## Dependencies</code>.</p>
+<p><strong>The acceptance criteria are test-shaped — each names its own evidence:</strong></p>
+<blockquote><ul><li><em>&quot;<strong>A saved side is named by its catalog title</strong>, read through the catalog&#x27;s published interface in one batched read for the whole list (no per-pair query)…&quot;</em></li><li><em>&quot;The query count is bounded and independent of the number of pairs (<strong>a test asserts it</strong>).&quot;</em></li><li><em>&quot;Pydantic schemas and the regenerated client (<code>make client</code>); no hand-written types (AD-19).&quot;</em></li><li><em>&quot;Tests: ownership; both side kinds in both positions of the normalised pair; a deleted saved event; each status; ordering; the query bound.&quot;</em></li></ul></blockquote>
+<p><strong>A validate-mode work item</strong> (<code>saved-public-conflict-resolution.md</code>, complexity <code>high</code>) justifies <em>why</em> it earns a design doc:</p>
+<blockquote><p><em>&quot;This is <strong>high</strong> complexity: it changes a stored enum (a migration and its check constraint), it relaxes a deliberate safety rule, and the &#x27;skip&#x27; action deletes a user&#x27;s save — so it gets a design doc and Checkpoint 1 before code.&quot;</em></p></blockquote>
+<p>Its <code>Technical Notes</code> are literally <strong>open design questions</strong>:</p>
+<blockquote><p><em>&quot;<strong>New values vs reuse.</strong> Is &#x27;skip public&#x27; a new <code>Resolution</code> (<code>skip_public</code>), or <code>delete_new</code> interpreted per side kind?&quot;</em></p></blockquote>
+<h4 id="the-design-doc-checkpoint-1-output-design-md">The design doc (Checkpoint 1 output) — <code>*-design.md</code></h4>
+<p>Template <code>.specsmd/fire/agents/planner/skills/design-doc-generate/templates/design.md.hbs</code>: Summary / Scope / <strong>Key Decisions</strong> / Data Models Affected / Technical Approach / Affected Files / Security Considerations / Integration Points / <strong>Risks &amp; Mitigations</strong> / Implementation Checklist.</p>
+<p>Mandate: <em>&quot;Document DECISIONS with RATIONALE, not just choices.&quot;</em></p>
+<h4 id="the-run-specs-fire-runs-run-eventpulse24-022">The run — <code>.specs-fire/runs/run-eventpulse24-022/</code></h4>
+<pre><code>run.md            ← created by init-run.cjs at START
+plan.md           ← REQUIRED for ALL modes, BEFORE implementation
+test-report.md    ← REQUIRED after tests complete
+review-report.md  ← after the test report
+walkthrough.md    ← after run END</code></pre>
+<p><code>run.md</code> sections: <code>## Scope</code> · <code>## Work Items</code> · <code>## Current Item</code> · <code>## Files Created</code> · <code>## Files Modified</code> · <code>## Decisions</code> · <code>## Summary</code>.</p>
+<p><strong>The Decisions section is exemplary — each entry carries the <em>why</em>:</strong></p>
+<blockquote><p><em>&quot;<strong>The Timeline indicator fires on the overlap, not the span</strong>: The flag rides the day-cell (A flag carried on the block would light every day an event spans.)&quot;</em></p>
+<p><em>&quot;<strong>The unreachable guard stays</strong>: The explicit side-kind comparison is left in the code (It is a correct statement of the rule…)&quot;</em></p></blockquote>
+<p><strong>Summary block:</strong></p>
+<pre><code>- Work items completed: 8
+- Files created: 11
+- Files modified: 4
+- Tests added: 4062
+- Coverage: 99.15%</code></pre>
+<h4 id="the-test-report-the-traceability-payload">The test report — the traceability payload</h4>
+<p><code>.specs-fire/runs/run-eventpulse24-022/test-report.md</code>: <code>## Summary</code> · <code>## Acceptance Criteria Validation</code> · <code>## Tests Written</code> · <code>## Test Commands</code> · <code>## Coverage Details</code> · <code>## Issues Found</code> · <code>## Gate Results</code> · <code>## Ready for Completion</code>.</p>
+<p><strong>AC → test-function mapping</strong> (this is what closes the loop):</p>
+<blockquote><p><em>&quot;✅ <strong>Returns <code>{active: [...], resolved: [...]}</code> for the caller only; anonymous is 401</strong> — <code>test_the_list_holds_only_the_callers_pairs</code>, <code>test_another_users_pairs_are_not_in_the_list</code>, <code>test_an_anonymous_caller_is_refused</code>, <code>test_the_endpoint_does_not_reveal_another_users_pairs</code>.&quot;</em></p></blockquote>
+<p><strong>The Gate Results table — your quality bar:</strong></p>
+<pre><code>| pytest (full backend suite) | 3946 passed, 1 pre-existing failure |
+| Coverage — overall (gate 80%) | 98.69% ✅ |
+| Coverage — domain/ (gate 100%) | 100% ✅ |
+| ruff check . | ✅ All checks passed |
+| ruff format --check . | ✅ 426 files already formatted |
+| lint-imports | ✅ 19 contracts kept, 0 broken |
+| python manage.py check | ✅ No issues |
+| makemigrations --check --dry-run | ✅ No changes detected (no schema change) |
+| make client + git diff --exit-code frontend/lib/api/ | ✅ Client regenerated and committed |</code></pre>
+<p><strong>Honest triage in <code>## Issues Found</code> — quote this, it shows engineering maturity:</strong></p>
+<blockquote><p><em>&quot;<code>tests/personalization/test_digest_scheduling.py::test_the_command_composes_only_the_due_users</code> fails | Low | <strong>Pre-existing — not caused by this work item.</strong> … Left alone: fixing an unrelated flaky test is not this work item&#x27;s job.&quot;</em></p>
+<p><em>&quot;The side lookup leaked another user&#x27;s event name | <strong>High — caught by a test</strong> | <strong>Fixed.</strong>&quot;</em></p></blockquote>
+<h4 id="the-review-report">The review report</h4>
+<p>Template <code>.specsmd/fire/agents/builder/skills/code-review/templates/review-report.md.hbs</code>: <code>## Summary</code> (Category | Auto-Fixed | Applied | Skipped) · <code>## Files Reviewed</code> · <code>## Auto-Fixed Issues</code> (with diffs) · <code>## Applied Suggestions</code> (Rationale, Risk Level, Approved timestamp) · <code>## Skipped Suggestions</code> (Reason Skipped) · <code>## Project Tooling Used</code> · <code>## Standards Referenced</code>.</p>
+<p><strong>The auto-fix decision framework</strong> (<code>references/auto-fix-rules.md</code>) — this is a great answer to &quot;how do you stop an AI from silently changing your code?&quot;:</p>
+<pre><code>CAN AUTO-FIX if ALL: mechanical, follows existing pattern, no functional impact,
+                     universal best practice, trivially revertible, tests still pass
+MUST CONFIRM if ANY: behavioral change, judgment call, security implication,
+                     public API, multiple valid approaches, &gt;10 lines, could break dependents</code></pre>
+<p>Categories reviewed: Code Quality, Security, Architecture, Testing. Rollback protocol: revert all auto-fixes, move them to CONFIRM, re-run tests.</p>
+<h4 id="the-walkthrough-your-closing-artifact">The walkthrough — your closing artifact</h4>
+<p>Template: <code>## Summary</code> · <code>## Structure Overview</code> (high-level, <strong>NO CODE</strong>) · <code>## Architecture</code> · <code>## Files Changed</code> · <code>## Domain Model</code> · <code>## Key Implementation Details</code> · <code>## Security Considerations</code> · <code>## Performance Considerations</code> · <code>## Decisions Made</code> (Decision | Choice | Rationale) · <code>## Deviations from Plan</code> · <code>## Dependencies Added</code> · <code>## How to Verify</code> · <code>## Test Coverage</code> · <code>## Ready for Review</code> · <code>## Developer Notes</code>.</p>
+<p>Mandates: <em>&quot;Document DECISIONS, not just changes&quot;</em> · <em>&quot;Include verification steps&quot;</em> · <em>&quot;Track DEVIATIONS from plan&quot;</em> · <em>&quot;List ALL new dependencies added&quot;</em> · <em>&quot;Capture developer notes — gotchas save future debugging time.&quot;</em></p>
+<p><strong>Your project convention worth naming:</strong> recent walkthroughs end with a <strong>&quot;Still open, for a human&quot;</strong> section — separating what code closed from what a <em>person</em> must decide (e.g. <em>&quot;The Eventbrite template is disabled and waits for a person. Its Terms restrict automated access…&quot;</em>).</p>
+<h3 id="3-6-the-state-machine-discipline-the-part-that-proves-it-s-a-system">3.6 The state machine discipline — the part that proves it&#x27;s a <em>system</em></h3>
+<p><code>.specs-fire/state.yaml</code> (2754 lines) is the single source of truth. <strong>The scripts own it.</strong> From <code>.specsmd/fire/agents/builder/agent.md</code>:</p>
+<pre><code>NEVER edit `.specs-fire/state.yaml` directly — use scripts
+MUST use init-run.cjs to create runs — no mkdir
+MUST use complete-run.cjs to finalize — no manual edits</code></pre>
+<div class="tw"><table><thead><tr><th>Action</th><th>Script</th><th>Direct editing</th></tr></thead><tbody><tr><td>Initialize run</td><td><code>node scripts/init-run.cjs</code></td><td>❌ FORBIDDEN</td></tr><tr><td>Complete work item</td><td><code>node scripts/complete-run.cjs … --complete-item</code></td><td>❌ FORBIDDEN</td></tr><tr><td>Complete run</td><td><code>node scripts/complete-run.cjs … --complete-run</code></td><td>❌ FORBIDDEN</td></tr><tr><td>Update phase</td><td><code>update-phase.cjs</code> (<code>plan</code>/<code>execute</code>/<code>test</code>/<code>review</code>)</td><td>❌ FORBIDDEN</td></tr><tr><td>Update checkpoint</td><td><code>update-checkpoint.cjs</code> (<code>awaiting_approval</code>/<code>approved</code>)</td><td>❌ FORBIDDEN</td></tr></tbody></table></div>
+<p><strong>Why it matters:</strong> <code>init-run.cjs</code> generates the run ID from the <strong>MAX of <code>state.yaml</code> history AND the filesystem listing</strong> — deterministic, no collisions, no double-run. And resume is driven by <code>current_phase</code>, never by sniffing which files exist:</p>
+<pre><code>plan (or unset) → Step 3 (Generate Plan)
+execute         → Step 5 (Implementation)
+test            → Step 6 (Run Tests)
+review          → Step 6b (Code Review)</code></pre>
+<p><strong>The orchestrator&#x27;s three hard constraints</strong> (<code>.specsmd/fire/agents/orchestrator/agent.md</code>):</p>
+<pre><code>ALWAYS read state.yaml before routing
+NEVER assume project state — verify it
+ALWAYS scan file system to discover untracked intents/work-items</code></pre>
+<p>And the run-plan skill&#x27;s: <em>&quot;<strong>FILE SYSTEM IS SOURCE OF TRUTH</strong> — state.yaml may be incomplete.&quot;</em></p>
+<h3 id="3-7-your-fire-numbers-count-them-yourself-they-re-verifiable">3.7 Your FIRE numbers (count them yourself, they&#x27;re verifiable)</h3>
+<div class="tw"><table><thead><tr><th>Metric</th><th>Count</th></tr></thead><tbody><tr><td>Intents</td><td><strong>23</strong> (all <code>status: completed</code>)</td></tr><tr><td>Work-item files</td><td><strong>251</strong> (across 23 intents)</td></tr><tr><td>Design docs</td><td><strong>53</strong></td></tr><tr><td>Intent briefs</td><td><strong>23</strong></td></tr><tr><td>Runs</td><td><strong>57</strong> (<code>run-eventpulse24-001</code> … <code>-057</code>), all completed</td></tr><tr><td>MVP FRs traced</td><td><strong>45</strong></td></tr><tr><td>Architecture Decisions</td><td><strong>21</strong> (AD-1…AD-21)</td></tr><tr><td>PRD Amendments</td><td><strong>28</strong> (A-1…A-28)</td></tr><tr><td>Mockups</td><td><strong>42</strong></td></tr><tr><td>Commits</td><td><strong>294</strong></td></tr><tr><td>Tests</td><td><strong>12,048</strong> (9,091 backend + 2,957 frontend)</td></tr></tbody></table></div>
+<h3 id="3-8-the-cross-session-handoff-ai-dlc-s-continuity-mechanism">3.8 The cross-session handoff — AI-DLC&#x27;s continuity mechanism</h3>
+<p><code>.specs-fire/runs/NEXT-SESSION-HANDOFF.md</code> — a paste-into-new-context handoff after each major run: where the project is, the last run&#x27;s item chain, carry-over decisions to respect, current code state, commands that matter, the quality bar, and &quot;Still open, for a human&quot;.</p>
+<p><strong>This is worth explaining, because it&#x27;s the answer to &quot;how do you work with an AI agent across a long project without it forgetting?&quot;</strong> The answer isn&#x27;t a bigger context window — it&#x27;s a <strong>durable handoff artifact plus an append-only memlog</strong>.</p>
+<hr>
+<h2 id="4-traceability-the-thing-that-proves-the-two-methods-agree">4. Traceability — the thing that proves the two methods agree</h2>
+<h3 id="4-1-the-generator">4.1 The generator</h3>
+<p><code>.agents/skills/doc-trace/SKILL.md</code> — a <strong>project-local</strong> skill (<code>disable-model-invocation: true</code>; only runs when explicitly invoked).</p>
+<blockquote><p><em>&quot;Confirm the PRD is still the actual source of truth — every requirement it defines is traceable into Architecture and into Design, and every change made downstream (or upstream) is tagged consistently everywhere it touches. Produce a persisted matrix so this is <strong>checkable at a glance</strong>, not something anyone has to hold in their head.&quot;</em></p></blockquote>
+<h3 id="4-2-the-three-id-namespaces">4.2 The three ID namespaces</h3>
+<div class="tw"><table><thead><tr><th>Prefix</th><th>Meaning</th><th>Where defined</th><th>Count</th></tr></thead><tbody><tr><td><strong>FR-N</strong></td><td>Functional Requirement</td><td><code>prd.md</code> → <code>#### FR-N: Title</code></td><td>60 (45 MVP)</td></tr><tr><td><strong>AD-N</strong></td><td>Architecture Decision</td><td><code>ARCHITECTURE-SPINE.md</code> → <code>### AD-N — Title [ADOPTED]</code></td><td>21</td></tr><tr><td><strong>A-N</strong></td><td>Amendment</td><td>Inline at the point of change, in every doc it touches</td><td>28</td></tr><tr><td>UJ-N</td><td>Jobs To Be Done</td><td><code>prd.md</code> §2.1</td><td>6</td></tr><tr><td>SM-N</td><td>Success Metric</td><td><code>prd.md</code> §7</td><td>18 + 6 counter-metrics</td></tr><tr><td>ADR-NNNN</td><td>Architecture Decision Record</td><td><code>docs/adr/ADR-0025.md</code></td><td>≥25</td></tr></tbody></table></div>
+<h3 id="4-3-the-matrix-three-sections">4.3 The matrix — three sections</h3>
+<p><code>_bmad-output/planning-artifacts/traceability/TRACEABILITY.md</code> (381 lines, regenerated 2026-11-21):</p>
+<p><strong>Section A — PRD ↔ Design Alignment:</strong> 36 FULL · 0 PARTIAL · 2 MISSING · 7 N/A (45 total)</p>
+<blockquote><p><em>&quot;<code>FULL</code> = a self-tagged mockup (tier 1) or a named DESIGN.md/EXPERIENCE.md section citing the FR (tier 2). <code>PARTIAL</code> = inferable by adjacency only.&quot;</em></p></blockquote>
+<p><strong>Section B — PRD ↔ Architecture Alignment:</strong> 45 FULL · 0 PARTIAL · 0 MISSING · 0 N/A</p>
+<blockquote><p><em>&quot;<strong>Every MVP FR is named by a Capability Map row.</strong> The map&#x27;s 15 rows cover all 45 MVP FRs between them, and no row names a deferred FR. The Architecture Spine has no gap here.&quot;</em></p></blockquote>
+<p><strong>Section C — PRD ↔ Implementation Alignment:</strong> the shipped code, at <strong>file:line</strong> resolution:</p>
+<pre><code>| FR-1 | 30-Second Onboarding Flow | `backend/apps/ingestion/models.py:537-541` … | PARTIAL |</code></pre>
+<blockquote><p><em>&quot;That pass was the first complete Section C — all 45 MVP FRs scored against running code rather than 12 scored and 33 left <code>UNASSESSED</code>.&quot;</em></p></blockquote>
+<p>Plus: an <strong>Amendment Ledger</strong> (28 rows: <code>Amendment | Found in | Consistent?</code>), <strong>Deferred / Out-of-MVP FRs</strong> (17 rows), and <strong>Epic/Story Coverage</strong>.</p>
+<h3 id="4-4-the-matrix-s-honesty-your-best-what-would-you-do-differently-answer">4.4 The matrix&#x27;s honesty — your best &quot;what would you do differently&quot; answer</h3>
+<p>The 2026-11-21 matrix <strong>supersedes the 2026-11-17 one and retires its own over-scores:</strong></p>
+<blockquote><p>*&quot;That version read &#x27;0 missing / 0 partial&#x27; across all three sections. <strong>A fresh pass does not reproduce that</strong>, and the differences are not cosmetic — they are five places where the previous matrix scored against <em>intent</em> rather than against the code.&quot;*</p></blockquote>
+<div class="tw"><table><thead><tr><th>FR</th><th>Was</th><th>Now</th><th>Why it moved</th></tr></thead><tbody><tr><td>FR-14</td><td><em>(not scored)</em></td><td>Implementation <code>PARTIAL</code></td><td>The LLM extraction path does not exist. Only JSON-LD / RSS / ICS / API parsers run.</td></tr><tr><td>FR-29</td><td><code>FULL</code></td><td><code>PARTIAL</code></td><td><code>AICostRowAdmin</code> is a per-call row list; FR-29 demands per-MAU TCO with a nine-category breakdown. None of the three exists.</td></tr><tr><td>FR-53</td><td><code>FULL</code></td><td><code>PARTIAL</code></td><td>Polling ships. <strong>Provider webhooks do not.</strong></td></tr><tr><td>FR-24</td><td><code>FULL</code></td><td><code>PARTIAL</code></td><td>&quot;Similar events you&#x27;ve attended&quot; has no surface.</td></tr><tr><td>FR-55</td><td><code>FULL</code></td><td><code>PARTIAL</code></td><td>The postponed-event-overlaps-another message has no surface.</td></tr></tbody></table></div>
+<p>And the closing verdict:</p>
+<blockquote><p><em>&quot;<strong>The Implementation is six partials, and five of them are documented absences the code itself explains.</strong> … That is the codebase being honest about its own edges, which is a different thing from a gap someone forgot.&quot;</em></p></blockquote>
+<h3 id="4-5-the-chain-end-to-end">4.5 The chain, end to end</h3>
+<pre><code>PRD FR-N  →  Architecture AD-N  →  FIRE Intent / Work Item  →  plan.md  →  code
+   →  test-report.md  →  TRACEABILITY Section C  →  gaps become the next intent</code></pre>
+<p><strong>Proof the loop actually bites (not decoration):</strong> the <code>traceability-gap-closure</code> intent (run 054) exists <em>because</em> doc-trace found gaps:</p>
+<blockquote><p><em>&quot;Close every gap the 2026-11-17 <code>doc-trace</code> pass found… That pass… found exactly one <code>MISSING</code> row, two documented shortfalls behind otherwise-<code>FULL</code> rows, and two Amendment tags that never propagated. <strong>This intent is those five things and nothing else.</strong>&quot;</em></p></blockquote>
+<p>Its 12 work items include <code>ai-cost-dashboard.md</code> (FR-29), <code>pulse-ping-control.md</code> (FR-10), <code>fr22-published-formula.md</code> (FR-22 / A-3→A-25) and <code>amendment-tag-propagation.md</code>.</p>
+<h3 id="4-6-the-a-3-a-25-defect-the-single-best-find-a-real-bug-story">4.6 The A-3 → A-25 defect — the single best &quot;find a real bug&quot; story</h3>
+<p>FR-22&#x27;s ranking formula was locked by <strong>Amendment A-3</strong>, then superseded by <strong>A-25</strong>, but the design docs were <strong>never re-stamped</strong>. From the TRACEABILITY Amendment Ledger:</p>
+<blockquote><p><em>&quot;<strong>A real inconsistency, in one place (A-3 → A-25).</strong> … A reader comparing the Settings → Privacy ranking table against the PRD is comparing two formulas, and neither doc says which is current.&quot;</em></p></blockquote>
+<p><strong>Then it was closed</strong> — and <em>how</em> it was closed is the impressive part: <code>docs/adr/ADR-0025.md</code> — a full ADR with Status / Date / Amends / Authorises / Supersedes frontmatter, §1 &quot;What FR-22 published, and what it locks&quot;, §2 &quot;What this ADR amends&quot; (a term-by-term substitution map), §3 &quot;Why the reliability term is not inert at launch&quot;, §4 &quot;What this does to cards already on screen&quot;, §5 &quot;The pin&quot;, §6 &quot;Consequences (testable)&quot;.</p>
+<p><strong>The pin is the killer detail — the weights cannot move without CI failing:</strong></p>
+<blockquote><p>*&quot;So there are two ways to move a weight, and <strong>both fail CI</strong>:</p>
+<ul><li>Move the weight, leave the reference — the number assertion fails.</li><li>Move the weight, update the reference string — the ADR-file assertion fails, because the new weight is not in §2&#x27;s table, and <strong>this document has to be edited by a human</strong>.&quot;*</li></ul>
+<p><code>backend/tests/shared/test_constants.py</code> pins the five weights, their sum, and <code>RANKING_WEIGHTS_AMENDMENT</code>. <code>backend/tests/e2e/mutation_probe_contract_e2e.py</code> carries a third leg: it moves a weight and requires the backend suite to go red.</p></blockquote>
+<h3 id="4-7-the-three-binding-mechanisms-why-the-seam-between-bmad-and-fire-holds">4.7 The three binding mechanisms (why the seam between BMAD and FIRE holds)</h3>
+<p>Not vibes — three contracts:</p>
+<ol><li><strong>FR numbering is globally stable and load-bearing.</strong> <code>FR-32</code> means the same thing in the PRD, in the Architecture Capability Map, in DESIGN.md&#x27;s component entries, in the FIRE work items, and in the test names.</li><li><strong>The Glossary is a contract.</strong> PRD §3 forbids synonyms; the spine says <em>&quot;Terminology is not ours to choose.&quot;</em></li><li><strong>Amendments propagate.</strong> A-8 lifted FR-32/FR-33 to MVP — and the PRD, the spine, DESIGN.md, EXPERIENCE.md and the mockups all carry A-8 in their headers.</li></ol>
+<p>And the formal registry — <code>.specs-fire/state.yaml</code> § <code>workspace.planning_sources</code>:</p>
+<pre><code>planning_sources:
+  prd: _bmad-output/planning-artifacts/prds/prd-EventPulse24-2026-08-19/
+  ux: _bmad-output/planning-artifacts/ux-designs/ux-EventPulse24-2026-08-23/
+  architecture: _bmad-output/planning-artifacts/architecture/architecture-EventPulse24-2026-09-04/ARCHITECTURE-SPINE.md
+  traceability: _bmad-output/planning-artifacts/traceability/TRACEABILITY.md</code></pre>
+<p><strong>This is your one-sentence answer for &quot;how do BMAD and AI-DLC fit together&quot;:</strong></p>
+<blockquote><p><em>&quot;BMAD was the thinking half — strategy, brief, PRD, architecture, UX. SPECsmd/FIRE was the building half — decomposing the PRD&#x27;s FRs into intents and work items and shipping them. BMAD&#x27;s Epics/Stories stage was never run; FIRE&#x27;s intent briefs and 251 work items filled that role, and the traceability matrix was written to prove the seam held.&quot;</em></p></blockquote>
+<hr>
+<h2 id="5-terminology-the-glossary-the-examiner-may-test">5. Terminology — the glossary the examiner may test</h2>
+<h3 id="5-1-the-terms-you-asked-about-explained-plainly">5.1 The terms you asked about, explained plainly</h3>
+<div class="tw"><table><thead><tr><th>Term</th><th>What it actually means</th><th>Where it lives in EventPulse24</th></tr></thead><tbody><tr><td><strong>SDLC</strong> (Software Development Life Cycle)</td><td>The classic lifecycle: requirements → design → build → test → deploy → maintain. Waterfall = sequential; Agile = iterative.</td><td>Implicitly the <em>shape</em> of your whole project. The AI-DLC twist: effort moves to the front (spec + gates).</td></tr><tr><td><strong>DDL</strong> (Data Definition Language)</td><td>The subset of SQL that <strong>defines</strong> structure, not data. <code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>CREATE INDEX</code>, <code>DROP</code>. <strong>DDL changes schema; DML changes rows.</strong></td><td>Your Django <strong>migrations</strong> <em>are</em> your DDL. <code>backend/apps/ingestion/migrations/0001_initial.py</code> … <code>0017_citycoveragerequest.py</code>; <code>backend/apps/personalization/migrations/0001_initial.py</code> … <code>0018_*.py</code>; <code>backend/apps/identity/migrations/0001_initial.py</code> … <code>0009_*.py</code>; <code>backend/apps/delivery/migrations/0001_initial.py</code> … <code>0008_*.py</code>. Each <code>.py</code> file contains <code>migrations.CreateModel(...)</code> / <code>AddField(...)</code> / <code>RunSQL(...)</code> operations.</td></tr><tr><td><strong>DML</strong> (Data Manipulation Language)</td><td><code>INSERT</code> / <code>UPDATE</code> / <code>DELETE</code> / <code>SELECT</code> — the rows, not the shape.</td><td>Your app code + factories. But note: <strong>your app code never writes directly</strong> — every write goes through a named command (AD-5), e.g. <code>apps/personalization/services/save_event.py</code>.</td></tr><tr><td><strong>Schema</strong></td><td>In the strict DB sense: a named container of tables inside one database (like a folder). In the loose ORM sense: the shape of a table.</td><td><strong>You use the strict sense, and it&#x27;s a headline decision.</strong> One Postgres, two schemas: <code>catalog</code> (public events) and <code>personal</code> (user data).</td></tr><tr><td><strong>Schema separation / data wall</strong></td><td>Public and personal data physically in separate schemas, with no foreign keys and no SQL joins across the boundary.</td><td><strong>AD-3.</strong> <code>backend/config/databases.py</code> — two <code>DATABASES</code> entries, each with <code>OPTIONS.options = -c search_path=&lt;schema&gt;,public</code>. Enforced by <code>eventpulse.E002</code> (cross-schema relation forbidden) and <code>eventpulse.E001</code> (every app routed).</td></tr><tr><td><strong>Migration</strong></td><td>A versioned, reversible description of a schema change.</td><td>Django migrations, above. CI gate: <code>makemigrations --check --dry-run</code> fails if a model changed without a migration.</td></tr><tr><td><strong>ORM</strong> (Object-Relational Mapper)</td><td>Lets you write Python objects instead of SQL.</td><td>Django ORM. Note the spine&#x27;s rule: <em>&quot;One entity representation (the model). Vector similarity is raw SQL in any stack, so no second ORM is used.&quot;</em></td></tr><tr><td><strong>N+1 query</strong></td><td>The classic performance bug: 1 query for the list, then 1 more per row.</td><td>Explicitly banned — <code>conflict-list-api.md</code> AC: <em>&quot;one batched read for the whole list (<strong>no per-pair query</strong>)&quot;</em> and <em>&quot;The query count is bounded and independent of the number of pairs (<strong>a test asserts it</strong>).&quot;</em></td></tr><tr><td><strong>Foreign Key (FK)</strong></td><td>A column referencing another table&#x27;s primary key.</td><td>Used freely <em>within</em> a schema. <strong>Forbidden across the <code>catalog</code>/<code>personal</code> boundary</strong> (AD-3) — the ORM literally cannot express it.</td></tr><tr><td><strong>Transaction</strong></td><td>A group of operations that all succeed or all roll back.</td><td><code>transaction.atomic(using=PERSONAL)</code> / <code>using=CATALOG</code>. <strong>No transaction spans both schemas</strong> — operations touching both are <em>&quot;ordered and idempotent, never &#x27;atomic&#x27;&quot;</em>.</td></tr><tr><td><strong>ACID</strong></td><td>Atomicity, Consistency, Isolation, Durability.</td><td>The reason the schema wall costs you something and the spine names it as an <strong>Accepted cost</strong>.</td></tr><tr><td><strong>Idempotency</strong></td><td>Doing the same operation twice has the same effect as doing it once.</td><td><strong>AD-7.</strong> The idempotency key is minted <strong>at row creation</strong>, not at send time — <em>&quot;so the key survives log scrubbing&quot;</em>. <code>test_sweep_two_workers_same_row_sends_once</code> proves it.</td></tr><tr><td><strong>Outbox pattern</strong></td><td>Write the change and the &quot;please process this&quot; message in the <strong>same</strong> transaction, then a separate worker publishes it. Guarantees no lost events.</td><td><strong>AD-17.</strong> <code>EventStateChange</code> rows with <code>propagated_at = NULL</code>, then <code>transaction.on_commit(using=CATALOG)</code> enqueues. <code>worker</code> reconciles the outbox every 5th minute.</td></tr><tr><td><strong>Ports &amp; Adapters (Hexagonal)</strong></td><td><strong>Ports</strong> = interfaces the app needs. <strong>Adapters</strong> = implementations of those interfaces. The app depends on the interface, not the technology.</td><td><code>backend/ports/</code> (llm.py, email.py, calendar.py, billing.py, fetch.py, embedding.py, blob.py, geo.py, registry.py, throttle.py) and <code>backend/adapters/</code> (llm/, email/, calendar/, crawl/, billing/, blob/, geo/, logging/, revalidation/, throttle/). Contract: <em>&quot;Never import an adapter from an app&quot;</em> — you go through <code>ports.registry.get_&lt;x&gt;_port()</code>.</td></tr><tr><td><strong>Dependency inversion</strong></td><td>High-level policy depends on low-level detail — invert the usual direction so both point at an abstraction.</td><td><strong>AD-2:</strong> <em>&quot;Dependencies point inward. <code>domain</code> is logic, not entities.&quot;</em> The layering: `config</td><td>worker<code> → </code>apps</td><td>adapters<code> → </code>ports<code> → </code>domain<code> → </code>shared`.</td></tr><tr><td><strong>Domain model / domain layer</strong></td><td>Your business rules, pure and framework-free.</td><td><code>backend/domain/</code> — <code>conflict.py</code>, <code>dedup.py</code>, <code>ranking.py</code>, <code>event_fit.py</code>, <code>confidence.py</code>, <code>quiet_hours.py</code>, <code>lifecycle.py</code>, <code>timezones.py</code>, <code>reliability.py</code>, <code>revalidation.py</code>, <code>schema_org.py</code>, <code>sources.py</code>, <code>cities.py</code>, <code>city_catalog.py</code>, <code>city_providers.py</code>, <code>address_policy.py</code>, <code>horizon.py</code>, <code>notices.py</code>. <strong>Stdlib only</strong> — importable with Django uninstalled.</td></tr><tr><td><strong>Pure function</strong></td><td>Same inputs → same outputs, no side effects, no clock, no randomness.</td><td><code>domain/conflict.py::conflicts()</code> takes explicit datetimes; <code>domain/ranking.py</code> has <em>&quot;an explicit <code>now</code> parameter, no clock read, no randomness&quot;</em>.</td></tr><tr><td><strong>Contract / API contract</strong></td><td>The agreed shape of the interface between two sides.</td><td><strong>AD-19</strong> — the OpenAPI schema <em>is</em> the contract; the TS client is generated from it (<code>make client</code>) and never hand-edited. CI fails if the committed schema drifts from the live API.</td></tr><tr><td><strong>OpenAPI</strong></td><td>A machine-readable description of a REST API&#x27;s endpoints, params and schemas.</td><td>Generated by Django Ninja → <code>frontend/lib/api/openapi.json</code> → <code>frontend/lib/api/schema.ts</code> via <code>openapi-typescript</code>.</td></tr><tr><td><strong>CORS</strong></td><td>Cross-Origin Resource Sharing — lets a browser call an API on a different domain.</td><td><strong>Deliberately not configured.</strong> The browser never calls Django directly; it calls <code>/api/*</code> on the Next.js origin and <code>frontend/proxy.ts</code> forwards to <code>API_BASE_URL</code> (read per request). Same origin → no CORS needed.</td></tr><tr><td><strong>CSRF</strong></td><td>Cross-Site Request Forgery protection.</td><td><em>&quot;CORS doesn&#x27;t protect writes; CSRF does.&quot;</em> The hand-off is documented in <code>coding-standards.md</code> § CSRF — <code>CSRF_TRUSTED_ORIGINS</code> or deliberate <code>USE_X_FORWARDED_HOST</code> behind the trusted proxy.</td></tr><tr><td><strong>JWT / session / token</strong></td><td>Ways of proving who you are across requests.</td><td>Session cookies (Django), plus OIDC sign-in for Google/Apple/Microsoft — <strong>sign-in only, never calendar scopes</strong> (AD-18).</td></tr><tr><td><strong>RBAC / role grant</strong></td><td>Access control by role rather than by user list.</td><td><strong>AD-14</strong> — internal actors are authenticated actors with explicit role grants. Django admin perms (e.g. <code>ingestion.add_tosreview</code>) do real work: a Source form&#x27;s ToS approval needs that permission, not just <code>change_source</code>.</td></tr><tr><td><strong>Microservices vs monolith</strong></td><td>Many small deployables vs one codebase.</td><td>You chose a <strong>modular monolith</strong> — one codebase, one database, six modules — with import-linter contracts so the modules can be split later. <em>&quot;Service extraction is deferred until a module&#x27;s profile diverges.&quot;</em></td></tr><tr><td><strong>Monorepo</strong></td><td>One repository holding multiple deployables.</td><td><strong>Your case</strong> — one repo, two Python runtimes + one Next.js app.</td></tr><tr><td><strong>SLA / SLO / SLI</strong></td><td>Service Level Agreement / Objective / Indicator.</td><td>PRD §7.4 <strong>decision gates</strong>; §10.4 operational SLAs. Specific: Pulse Digest read path <strong>&lt;500ms p95 (breach = SEV-1)</strong>; reminder delivery <strong>±5 min</strong>; ingestion SLA <strong>4 hours</strong>; public SEO pages <strong>99.9% uptime</strong>.</td></tr><tr><td><strong>NFR</strong> (Non-Functional Requirement)</td><td>How the system behaves, not what it does.</td><td>PRD §11: performance, security, reliability, observability, accessibility, i18n.</td></tr><tr><td><strong>CI / CD</strong></td><td>Continuous Integration / Continuous Delivery.</td><td><code>.github/workflows/ci.yml</code>, <strong>three parallel jobs</strong> (backend / contract / frontend), Actions pinned by commit SHA, <code>permissions: contents: read</code>.</td></tr><tr><td><strong>TDD / ATDD</strong></td><td>Test-Driven / Acceptance-Test-Driven Development.</td><td>You did ATDD-shaped work: acceptance criteria were written <strong>before</strong> the plan, and the test report validates each AC by name.</td></tr><tr><td><strong>Mutation testing</strong></td><td>Deliberately break the code to check your tests notice.</td><td><code>.specs-fire/runs/run-eventpulse24-057/mutation/mutation_probe.py</code> — <strong>39 mutations, 39 caught, 0 survived</strong>. Also <code>backend/tests/e2e/mutation_probe_contract_e2e.py</code>.</td></tr><tr><td><strong>Coverage</strong></td><td>How much of the code your tests execute.</td><td><strong>Two gates:</strong> 80% overall (<code>fail_under = 80</code>) and <strong>100% of <code>backend/domain/</code></strong> (<code>coverage report --include=&#x27;domain/*&#x27; --fail-under=100</code>). At introduction: 96.95% overall, 100% domain.</td></tr><tr><td><strong>Boundary value analysis</strong></td><td>Test the exact edges, not just the middle.</td><td><code>test_conflicts_overlap_exactly_15min_returns_false</code> (FR-33 says <em>strictly more than</em> 15 min). Ranking buckets: <em>&quot;A test asserts <strong>0.850 → 4 dots</strong> (the lower bucket wins on an exact boundary) at every one of the five boundaries.&quot;</em></td></tr><tr><td><strong>Idempotent / at-least-once / exactly-once</strong></td><td>Delivery guarantees.</td><td>You chose <strong>at-least-once with dedupe on the idempotency key</strong> — <em>&quot;Redis loss never loses a reminder&quot;</em> because the schedule lives in Postgres rows, swept every ≤60s (AD-7), not in per-reminder Celery tasks.</td></tr><tr><td><strong>Cron vs beat vs sweep</strong></td><td>Scheduled triggering.</td><td><strong>Exactly one Celery beat process.</strong> Never a platform cron. <code>tick()</code> <strong>never touches the database</strong> — it only enqueues. The sweep claims rows with <code>FOR UPDATE SKIP LOCKED</code>.</td></tr><tr><td><strong>Locking</strong></td><td>Preventing two workers doing the same thing.</td><td><code>FOR UPDATE SKIP LOCKED</code> (sweep claim), <code>pg_advisory_xact_lock</code> (per-source ingest, one lock per <code>identity_lock_keys</code> in order), <code>INGEST_CLAIM_TTL</code> for lost claims.</td></tr><tr><td><strong>Cache invalidation / ISR</strong></td><td>Keeping cached pages fresh.</td><td>Next.js <code>cacheComponents</code> + ISR for public event pages (AD-12) — SEO uptime decoupled from auth.</td></tr><tr><td><strong>SEO</strong></td><td>Search Engine Optimisation — being findable.</td><td><code>/events/[slug]</code> public pages, <code>sitemap.xml</code>, <code>robots.ts</code>, schema.org JSON-LD. This was the <strong>Force Field entry strategy</strong>: SEO discovery first.</td></tr><tr><td><strong>PII</strong> (Personally Identifiable Information)</td><td>Data that identifies a person.</td><td><strong>AD-13</strong> — no PII in logs, redacted at the logger via an allowlist (<code>adapters/logging/redaction.ALLOWED_FIELDS</code>). A known title or email must appear nowhere in a serialised log line.</td></tr><tr><td><strong>Encryption at rest</strong></td><td>Data stored encrypted.</td><td><strong>AD-18</strong> — every calendar credential encrypted with the application-level key; revocable.</td></tr><tr><td><strong>Prompt injection</strong></td><td>Malicious instructions hidden in data the AI reads.</td><td><strong>AD-9</strong> — <em>&quot;Source content is untrusted input — never executed, never rendered raw, always delimited in prompts.&quot;</em></td></tr><tr><td><strong>Ruff / ESLint / import-linter</strong></td><td>Linters. Ruff for Python style+bugbear+bandit+flake8-datetimez; ESLint+Prettier for TS; <strong>import-linter for architecture</strong>.</td><td><code>backend/pyproject.toml</code> — 21 import contracts, e.g. <code>&quot;AD-2 domain is pure (stdlib, plus shared.constants and shared.ids)&quot;</code>, <code>&quot;AD-8 only adapters.llm imports an LLM provider SDK&quot;</code>. <code>make lint-imports</code>.</td></tr><tr><td><strong>Guard / trigger / GRANT</strong></td><td>DB-level enforcement (not just Python).</td><td>Three layers on append-only tables: Python (<code>AppendOnlyModel</code>), a Postgres <code>BEFORE UPDATE OR DELETE</code> trigger, and <code>REVOKE UPDATE, DELETE</code> from the runtime role. Django system checks <code>eventpulse.E001–E005</code>.</td></tr><tr><td><strong>ADR</strong> (Architecture Decision Record)</td><td>A short document recording one decision and its context.</td><td><code>docs/adr/ADR-0025.md</code> — the ranking-formula ADR.</td></tr><tr><td><strong>Append-only</strong></td><td>You can add rows, never change or remove them.</td><td><code>shared.models.AppendOnlyModel</code> + trigger + GRANT. The audit log is append-only.</td></tr><tr><td><strong>Memlog</strong></td><td>An append-only, chronological working-memory log for an AI workflow.</td><td><code>_bmad/scripts/memlog.py</code> — <em>&quot;LLM-optimal working memory for a skill.&quot;</em> 7 instances in the repo, one per planning artifact.</td></tr></tbody></table></div>
+<h3 id="5-2-the-memlog-one-of-the-most-distinctive-things-you-did">5.2 The memlog — one of the most distinctive things you did</h3>
+<p><code>_bmad/scripts/memlog.py</code>, whose docstring is the definitive answer:</p>
+<blockquote><p>*&quot;memlog — an append-only memory log: <strong>LLM-optimal working memory for a skill.</strong></p>
+<p>A memlog is the dense, chronological record of everything that mattered in a piece of work … It persists ACROSS sessions, so a fresh session can load it and continue. <strong>It is NOT a deliverable; downstream artifacts (a brief, a PRD, a deck, a report) are <em>derived</em> from it on demand.</strong></p>
+<p>Three invariants make it trustworthy:</p>
+<ol><li><strong>Append-only, chronological.</strong> Entries land at the end, in the order they happen. Nothing is ever inserted backward, reordered, edited, or removed. There is no edit or delete subcommand by design; <strong>history is never rewritten.</strong></li><li><strong>Write-only / blind.</strong> Every command is an atomic, context-free write and echoes the new state as one line of JSON, so the caller never re-reads the file mid-session.</li><li><strong>No lifecycle status.</strong> A memory log has no &#x27;complete&#x27; flag. Whether the work is done, blocked, or paused is itself a fact that happened, so it is recorded as an entry.&quot;*</li></ol></blockquote>
+<p><strong>Entry types:</strong> <code>idea</code>, <code>insight</code>, <code>question</code>, <code>decision</code>, <code>direction</code>, <code>assumption</code>, <code>gap</code>, <code>note</code>, <code>event</code>, <code>technique</code>, <code>change</code>, <code>constraint</code>, <code>version</code>, <code>audit</code>, with optional <code>--by</code> authorship.</p>
+<p><strong>Real entries from your PRD memlog:</strong></p>
+<blockquote><ul><li><code>(decision)</code> PRD positioning: lead with &#x27;aggregation + curated calm digest&#x27;, NOT &#x27;smart calendar&#x27; (Apple Intelligence + Gemini in Calendar own that lane)</li><li><code>(change)</code> Source-acquisition hierarchy baked into PRD: official APIs &gt; partnerships &gt; RSS/JSON-LD &gt; email/ICS import &gt; web crawling (last resort, ToS reviewed)</li><li><code>(event)</code> PRD finalized: validation/structure/prose review pass complete; <strong>3 critical fixes</strong> (duplicate paragraph, free-tier cap inconsistency, tech-stack leak), <strong>12 high fixes</strong> (FR-22 formula, FR-29 alert owner, Open Q #11 launch blocker, Risk #5/#1 asymmetry rationale…)</li><li><code>(decision)</code> Amendment A-9 MERGED 2026-10-27: … Reconciles the PRD with the architecture decision ratified 2026-09-04 (Architecture Spine AD-18).</li></ul></blockquote>
+<p><strong>And from the brainstorm memlog</strong> (119 entries, 8 techniques) — a great, quotable pair:</p>
+<blockquote><ul><li><code>(technique) started First Principles Thinking — strip EventPulse24 assumptions to bedrock facts</code></li><li><code>(idea by coach) [RB] Worst monetization move: ads → inversion: **NO ads, ever.** If anyone suggests ads, the answer is &#x27;calm.&#x27;</code></li><li><code>(idea by coach) [RB] Worst competitive move: try to be Facebook Events for events → inversion: be the *anti*-Facebook; social graph is the trap.</code></li></ul></blockquote>
+<p><strong>And from the architecture memlog</strong> — it verifies versions with sources:</p>
+<blockquote><ul><li><code>(version) VERIFIED 2026-09-04: Next.js 16.3.4 (Active LTS; 15.5.x Maintenance LTS) … </code>middleware.ts<code> renamed </code>proxy.ts<code>. Source: nextjs.org/blog/next-16.</code></li><li><code>(version) VERIFIED 2026-09-04 (developers.openai.com/api/docs/pricing): </code>text-embedding-3-small<code> $0.02/1M (1536 dims).</code></li></ul></blockquote>
+<p><strong>The AI-DLC connection (worth saying explicitly):</strong> the memlog is the <strong>session memory</strong> that lets a fresh agent pick up where the last one stopped, without rewriting history. It is the same idea as <code>NEXT-SESSION-HANDOFF.md</code>, but at the artifact level and append-only.</p>
+<h3 id="5-3-the-spec-kernel-and-its-companions-with-the-honest-caveat">5.3 The SPEC kernel and its companions — with the honest caveat</h3>
+<p><strong>Where the concept is defined:</strong> <code>.claude/skills/bmad-spec/SKILL.md</code> (mirrored at <code>.agents/skills/bmad-spec/SKILL.md</code>).</p>
+<blockquote><p><em>&quot;Canonical transformer for the BMad spec-kernel ecosystem. Takes any intent input — vague idea, brain dump, PRD, GDD, RFC, brief, Slack thread, customer email, meeting transcript, mockups, mixed multi-source — and produces <strong>SPEC.md</strong> carrying the five-field kernel (<strong>Why, Capabilities, Constraints, Non-goals, Success signal</strong>) plus companion files for load-bearing content that does not fit or would bloat the kernel with expansive line-item detail. Together they are the machine contract every downstream BMad skill consumes.&quot;</em></p></blockquote>
+<p><strong>The kernel ↔ companions separator:</strong></p>
+<blockquote><p><em>&quot;When load-bearing content does not fit the five-field kernel, it lives in a companion. <strong>The kernel cites it; the companion holds it.</strong> Companions are part of the contract; every consumer reads <code>companions:</code> in SPEC.md frontmatter to discover them.&quot;</em></p>
+<p><em>&quot;<strong>Diagrams always land in a companion</strong>, regardless of size. SPEC.md kernel holds prose only.&quot;</em></p>
+<p><em>&quot;<strong>If a kernel field is starting to bullet into sub-bullets, the content has outgrown the kernel and wants a companion.</strong>&quot;</em></p></blockquote>
+<p>Two kinds: <strong>spec-authored</strong> (bmad-spec owns them: <code>glossary.md</code>, <code>stack.md</code>, <code>conventions.md</code>, <code>architecture-diagrams.md</code>, <code>state-machines.md</code>, <code>failure-modes.md</code>) and <strong>adopted</strong> (written upstream, referenced by path, not edited).</p>
+<p><strong>The eight Spec Laws:</strong></p>
+<ol><li>Each capability has both <code>intent</code> and <code>success</code>.</li><li>Intents describe <strong>WHAT</strong>, not HOW.</li><li>Constraints actually bend design decisions.</li><li>Non-goals are explicit. At least one.</li><li>Success signal is concrete enough to test or demonstrate against.</li><li>Capability IDs are stable and unique. Never reused, never renumbered.</li><li><strong>Preservation.</strong> Every load-bearing source claim lands in SPEC.md or a companion.</li><li><strong>Lean prose.</strong> Every sentence carries load-bearing content.</li></ol>
+<p>Plus a two-pass self-validate: <strong>Pass 1 — Coherence</strong> (rules 1–6, 8), <strong>Pass 2 — Preservation</strong> (rule 7).</p>
+<blockquote class="callout"><h3 id="the-honest-caveat-say-this-yourself">⚠️ The honest caveat — say this yourself</h3>
+<p><strong>There is no <code>SPEC.md</code> file in this repo.</strong> Zero hits across the whole tree. What exists is:</p>
+<ol><li>The <code>bmad-spec</code> skill <strong>is installed</strong> — it defines the kernel model — but the project materialised its artifacts through the <strong>ceremony skills</strong> instead: <code>bmad-prd</code>, <code>bmad-ux</code>, <code>bmad-architecture</code>, <code>bmad-testarch-trace</code>.</li><li>The <strong><code>.memlog.md</code> discipline the kernel prescribes IS in use</strong> — 7 instances, one per planning artifact folder. The kernel&#x27;s rule <em>&quot;SPEC.md ← derived from .memlog.md, never hand-edited&quot;</em> is honoured in spirit: the PRD, the UX spines, the spine and the traceability matrix each have their canonical append-only log.</li><li>The <strong>functional companions of the kernel</strong> in this project are the four planning artifacts, registered in <code>.specs-fire/state.yaml</code> § <code>planning_sources</code>.</li></ol></blockquote>
+<p><strong>The safe viva framing:</strong></p>
+<blockquote><p><em>&quot;The kernel concept is implemented in this project through the BMAD planning-artifact family — PRD, UX, Architecture, Traceability — each with an append-only <code>.memlog.md</code> as its canonical derivation log. The <code>bmad-spec</code> skill that defines the five-field kernel is installed and the project&#x27;s artifacts follow its Spec Law and memlog discipline, but the project materialised its artifacts through the ceremony skills rather than a single <code>spec-{slug}/SPEC.md</code> folder. The four planning artifacts function as the companions, and <code>state.yaml</code>&#x27;s <code>planning_sources</code> is the registry that binds them.&quot;</em></p></blockquote>
+<hr>
+<h2 id="6-the-engineering-where-the-method-meets-the-code">6. The engineering: where the method meets the code</h2>
+<p>This section is for &quot;explain your architecture&quot; and &quot;what did you actually build&quot;.</p>
+<h3 id="6-1-the-paradigm-quote-it">6.1 The paradigm (quote it)</h3>
+<p>From <code>ARCHITECTURE-SPINE.md</code> § Design Paradigm:</p>
+<blockquote><p>*&quot;<strong>Django modular monolith with ports-and-adapters at every external edge, running as two Python runtimes from one repository, served to a separate Next.js client.</strong></p>
+<p>One backend codebase, one database, one set of Python domain packages. Two backend deploys — an <strong>API runtime</strong> (Django Ninja) and a <strong>worker runtime</strong> (long-lived loop) — plus the <strong>Next.js frontend</strong>, which is a <em>client</em> of the API and shares no domain code with it.&quot;*</p></blockquote>
+<p><strong>Why (the rationale is the point):</strong></p>
+<blockquote><p>*&quot;One codebase and one database keep MVP velocity high. Import-linter-enforced boundaries keep modules splittable later. Separating runtimes by <em>workload</em> protects the &lt;500ms p95 read path from crawl and LLM batches (AD-1).&quot;*</p></blockquote>
+<h3 id="6-2-the-layer-cake-where-each-layer-lives">6.2 The layer cake — where each layer lives</h3>
+<pre><code>backend/
+  config/          settings, urls, asgi, database aliases, celery, errors
+  domain/          pure logic: stdlib only, no django, no entity classes
+  apps/&lt;module&gt;/   models · services · api · schemas · admin
+  ports/           interfaces the apps require
+  adapters/        llm/ email/ calendar/ crawl/ billing/ blob/ geo/ logging/ …
+  worker/          management commands: sweep loop, pipeline, retention
+  shared/          errors, ids, time, confidence thresholds, retention registry
+frontend/
+  app/             next.js app router: surfaces + public event pages
+  components/      vanilla components over the token layer (no UI kit)
+  lib/api/         GENERATED from OpenAPI, never hand-edited
+  styles/          design tokens as CSS custom properties</code></pre>
+<p><strong>The six Django apps</strong> (the six MVP modules): <code>ingestion</code>, <code>catalog</code>, <code>personalization</code>, <code>delivery</code>, <code>identity</code>, <code>editorial</code>.</p>
+<div class="tw"><table><thead><tr><th>Module</th><th>Purpose</th><th>Sole responsibility</th></tr></thead><tbody><tr><td><code>ingestion</code></td><td>turn sources into canonical Events</td><td><strong>Sole writer of <code>catalog</code></strong></td></tr><tr><td><code>catalog</code></td><td>public read surface for Events</td><td>reads <code>catalog</code> via ingestion&#x27;s read interface</td></tr><tr><td><code>personalization</code></td><td>the user&#x27;s world</td><td>interests, PreferenceGraph, SavedEvent, PersonalEvent, CalendarConnection, ConflictPair, digest composition, Timeline</td></tr><tr><td><code>delivery</code></td><td>getting messages out on time, exactly once</td><td>ReminderPlan, ScheduledSend, due-index sweep, quiet hours, idempotent sends</td></tr><tr><td><code>identity</code></td><td>accounts and billing state</td><td>User, auth, Subscription</td></tr><tr><td><code>editorial</code></td><td>human review</td><td>review queue, AI cost dashboard — <strong>owns nothing</strong></td></tr></tbody></table></div>
+<h3 id="6-3-the-21-ads-pick-the-ones-you-can-explain">6.3 The 21 ADs — pick the ones you can explain</h3>
+<p>Full list in <code>ARCHITECTURE-SPINE.md</code>. Each AD follows the same auditable shape: <strong>Binds / Prevents / Rule / Enforcement / Accepted cost.</strong></p>
+<div class="tw"><table><thead><tr><th>AD</th><th>Title</th><th>One-line substance</th></tr></thead><tbody><tr><td><strong>AD-1</strong></td><td>Workload separates runtimes</td><td>API runtime + worker runtime + Next.js client; worker never imports the API surface</td></tr><tr><td><strong>AD-2</strong></td><td>Dependencies point inward</td><td><code>domain</code> is logic, not entities; layering enforced by import-linter</td></tr><tr><td><strong>AD-3</strong></td><td><strong>Public and personal data are schema-separated</strong></td><td>No FKs, no joins across the <code>catalog</code>/<code>personal</code> boundary</td></tr><tr><td><strong>AD-4</strong></td><td>Event Identity is the sole dedup authority; <strong>embeddings never decide it</strong></td><td>Vector similarity only routes to editorial review</td></tr><tr><td><strong>AD-5</strong></td><td>State changes only through named commands</td><td>One mutation path per entity + audit log</td></tr><tr><td><strong>AD-6</strong></td><td>UTC is the storage truth, timezone is explicit</td><td>Kills the timezone bug class</td></tr><tr><td><strong>AD-7</strong></td><td>Delivery is an idempotent due-index sweep</td><td>Postgres rows swept ≤60s; Redis loss never loses a reminder</td></tr><tr><td><strong>AD-8</strong></td><td>Every model call goes through one gateway, which owns fallback</td><td>Haiku → Sonnet; single retry owner; cost row written</td></tr><tr><td><strong>AD-9</strong></td><td>Source content is untrusted input</td><td>Never executed, never rendered raw, always delimited in prompts</td></tr><tr><td><strong>AD-10</strong></td><td>Explanations are persisted with the decision</td><td>Relevance Pulse &amp; Event Fit never recomputed at render</td></tr><tr><td><strong>AD-11</strong></td><td>No long work inside a request</td><td>Crawl, extraction, embedding, bulk send run in the worker</td></tr><tr><td><strong>AD-12</strong></td><td>The public surface never depends on a session</td><td>SEO uptime decoupled from auth</td></tr><tr><td><strong>AD-13</strong></td><td>No PII in logs, redacted at the logger</td><td>Allowlist + pattern redaction</td></tr><tr><td><strong>AD-14</strong></td><td>Internal actors are authenticated actors</td><td>Explicit role grants; Django admin is a <em>command client</em></td></tr><tr><td><strong>AD-15</strong></td><td>Retention is a property of the table, swept by a job</td><td>Every model declares <code>retention_category</code> (E003/E004)</td></tr><tr><td><strong>AD-16</strong></td><td>Write ownership is total</td><td>One owner per entity</td></tr><tr><td><strong>AD-17</strong></td><td>Catalog state changes reach <code>personal</code> only by propagation</td><td>Outbox + versioned per-user apply</td></tr><tr><td><strong>AD-18</strong></td><td>Calendar access is a port, and every credential is a credential</td><td>Encrypted at rest, revocable</td></tr><tr><td><strong>AD-19</strong></td><td>The API contract is generated, never hand-written</td><td>OpenAPI → generated TS client</td></tr><tr><td><strong>AD-20</strong></td><td>Transactional and bulk mail never share a stream</td><td>Protects reminder deliverability</td></tr><tr><td><strong>AD-21</strong></td><td>Timeline and conflicts read personal-side snapshots, never <code>catalog</code> joins</td><td>One overlap function everywhere</td></tr></tbody></table></div>
+<p><strong>AD-3 in full — the one to memorise, because it&#x27;s your headline engineering decision:</strong></p>
+<blockquote><h3 id="ad-3-public-and-personal-data-are-schema-separated-adopted">AD-3 — Public and personal data are schema-separated <code>[ADOPTED]</code></h3>
+<ul><li><strong>Binds:</strong> FR-3, FR-18–20, FR-50, FR-52; PRD §10.2</li><li><strong>Prevents:</strong> a convenience join that makes the isolation requirement, the 30-day deletion guarantee, and the per-category retention windows unenforceable.</li><li><strong>Rule:</strong> Public event data lives in schema <code>catalog</code>; personal user data in schema <code>personal</code>. <strong>No foreign keys and no SQL joins cross that boundary.</strong></li><li><strong>Enforcement:</strong> the two schemas are exposed as <strong>two Django <code>DATABASES</code> entries</strong> … Django cannot create relations or joins across databases, so the ORM itself refuses a cross-schema join — <strong>the mistake is impossible to <em>write</em>.</strong></li><li><strong>Accepted cost:</strong> <strong>no transaction spans both schemas.</strong></li></ul></blockquote>
+<h3 id="6-4-ad-3-in-the-code-where-to-point">6.4 AD-3 in the code — where to point</h3>
+<div class="tw"><table><thead><tr><th>Thing</th><th>Where</th></tr></thead><tbody><tr><td>Two <code>DATABASES</code> aliases, each with its own <code>search_path</code></td><td><code>backend/config/databases.py</code> — <code>config.setdefault(&quot;OPTIONS&quot;, {})[&quot;options&quot;] = f&quot;-c search_path={schema},public&quot;</code></td></tr><tr><td><code>PERSONAL</code> / <code>CATALOG</code> constants</td><td><code>backend/shared/db.py</code></td></tr><tr><td>Routing every app to a schema</td><td><code>settings.DATABASE_ROUTING</code> (fails <code>eventpulse.E001</code>)</td></tr><tr><td>No cross-schema relation</td><td><code>eventpulse.E002</code></td></tr><tr><td><code>using=</code> always passed</td><td><code>tests/architecture/test_database_alias.py</code> — <em>&quot;no bare <code>@atomic</code>; no string literal or <code>None</code> as an alias&quot;</em></td></tr><tr><td>Retention category on every model</td><td><code>eventpulse.E003</code> (missing), <code>E004</code> (not a <code>RetentionCategory</code>)</td></tr><tr><td>UUIDv7 on every concrete model</td><td><code>eventpulse.E005</code></td></tr><tr><td>The 21 import contracts</td><td><code>backend/pyproject.toml</code> <code>[tool.importlinter]</code> — e.g. <code>&quot;AD-2 domain is pure (stdlib, plus shared.constants and shared.ids)&quot;</code>, <code>&quot;AD-8 only adapters.llm imports an LLM provider SDK&quot;</code></td></tr></tbody></table></div>
+<h3 id="6-5-ad-2-ad-19-in-the-code">6.5 AD-2 / AD-19 in the code</h3>
+<p><strong>AD-2 — layering enforced by tooling, not by review:</strong></p>
+<pre><code>config | worker  →  apps | adapters  →  ports  →  domain  →  shared</code></pre>
+<p><em>(Higher may import lower, never the reverse.)</em></p>
+<p>21 import-linter contracts in <code>backend/pyproject.toml</code>:</p>
+<div class="tw"><table><thead><tr><th>Contract</th><th>Says</th></tr></thead><tbody><tr><td><code>layers</code></td><td>AD-2 layers point inward; AD-1 API and worker don&#x27;t import each other</td></tr><tr><td><code>worker-not-api</code></td><td>AD-1 the worker never imports the API surface</td></tr><tr><td><code>domain-pure</code></td><td>AD-2 domain is pure (stdlib, plus shared.constants and shared.ids)</td></tr><tr><td><code>models-&lt;app&gt;</code> ×6</td><td>AD-2 only <code>apps.&lt;X&gt;</code> imports <code>apps.&lt;X&gt;.models</code> (others call its services)</td></tr><tr><td><code>adapters-independent</code></td><td>AD-2 adapters never import each other</td></tr><tr><td><code>llm-sdk</code></td><td>AD-8 only <code>adapters.llm</code> imports an LLM provider SDK</td></tr><tr><td><code>stripe-sdk</code></td><td>Only <code>adapters.billing</code> imports the Stripe SDK</td></tr></tbody></table></div>
+<p><strong>&quot;21 import contracts fail CI when the layering is broken — the diagram cannot drift from the code.&quot;</strong> (your own words, from the presentation)</p>
+<p><strong>AD-19 — the contract is generated:</strong></p>
+<pre><code>make client  →  openapi (export schema)  →  openapi-typescript  →  frontend/lib/api/schema.ts</code></pre>
+<p>CI gate: <code>make client</code> then <code>git diff --exit-code frontend/lib/api/</code> — fails if the committed client doesn&#x27;t match the live API. Locally, <code>backend/tests/api/test_contract.py</code> already fails when <code>frontend/lib/api/openapi.json</code> doesn&#x27;t match.</p>
+<p><strong>AD-7 — the delivery sweep:</strong></p>
+<pre><code>beat tick (≤60s)  →  sweep claims due ScheduledSend rows (FOR UPDATE SKIP LOCKED, personal only)
+                  →  version check against catalog  →  send with an idempotency key on the correct stream</code></pre>
+<p>Key decision in <code>tech-stack.md</code>: <em>&quot;Redis — It carries <strong>only</strong> the periodic tick and the pipeline jobs, <strong>never</strong> the reminder schedule (AD-7).&quot;</em></p>
+<h3 id="6-6-the-three-pure-domain-modules-to-actually-be-able-to-read">6.6 The three pure domain modules to actually be able to read</h3>
+<p><strong><code>backend/domain/conflict.py</code></strong> — the docstring is a teaching artifact:</p>
+<blockquote><p><em>&quot;<code>conflicts</code> decides whether two UTC intervals overlap by <strong>strictly more than 15 minutes</strong> (AD-21). It is the one overlap function: the Pulse Card, the Timeline and <code>/conflicts</code> all read the same <code>CONFLICT_PAIR</code> rows, so they cannot disagree about whether a pair overlaps. It runs on save, on Personal Event create, edit or import, and on AD-17 propagation — <strong>never at render</strong> (AD-21).&quot;</em> <em>&quot;Both rules are structural, never semantic: no embeddings, no LLM call, no similarity service.&quot;</em></p></blockquote>
+<pre><code>CONFLICT_MIN_OVERLAP = timedelta(minutes=15)
+
+def conflicts(a_start, a_end, b_start, b_end) -&gt; bool:
+    &quot;&quot;&quot;Two UTC intervals conflict when they overlap by strictly more than 15 minutes (FR-33).&quot;&quot;&quot;
+    overlap = min(a_end, b_end) - max(a_start, b_start)
+    return overlap &gt; CONFLICT_MIN_OVERLAP</code></pre>
+<p><strong><code>backend/domain/ranking.py</code></strong> — the Relevance Pulse, with FR-22&#x27;s formula reduced and the reduction <em>documented</em>:</p>
+<blockquote><p><em>&quot;<strong>The formula is reduced, and the reduction is the design.</strong> FR-5 and FR-22 name four inputs this codebase does not have … The intent decided these are <strong>omitted from the formula and named</strong>, never pinned to constants that would leave a published formula with inert weights.&quot;</em></p></blockquote>
+<p>Bucket mapping, FR-22&#x27;s, verbatim and exact: <code>≥0.85 → 5, ≥0.65 → 4, ≥0.45 → 3, ≥0.25 → 2, else 1. **No interpolation, never a bar.** And hysteresis as a pure function of </code>(previous bucket, previous score, new score)`, with the worked example pinned as a test.</p>
+<p><strong><code>backend/domain/dedup.py</code></strong> — Event Identity (AD-4): fingerprints, URL normalization, rules (a)/(b)/(c), <code>resolve()</code>, lock keys, <code>ics_item_id</code>. <strong>Fingerprints are versioned</strong> (<code>v1:</code>) — <em>&quot;a change to tokenization, folding or hashing is a new version plus a backfill, never an edit to v1.&quot;</em></p>
+<h3 id="6-7-the-system-context-diagram-memorise-it-explains-everything">6.7 The system context diagram (memorise — it explains everything)</h3>
+<pre><code>browser ──► Vercel (Next.js) ──OpenAPI──► API runtime (Django Ninja) ──► Neon PG18 (catalog | personal)
+                                              │
+                                              └──► Stripe
+worker runtime (Celery worker + beat) ──► Neon PG18
+     ├──► Anthropic + Voyage (via one LLM gateway)
+     ├──► email provider (transactional + bulk streams) ──► user inbox
+     ├──► event sources (partnership · API · RSS/ICS · crawl)
+     └──► ICS/webcal feeds (Google · Apple · Outlook)
+Redis ── broker for tick + pipeline jobs only</code></pre>
+<p><strong>The three data flows:</strong></p>
+<pre><code>Ingestion: source → ExtractedRecord (LLM via gateway, schema-constrained) → Event Identity
+           resolution → Event in `catalog` (or review queue if confidence &lt;0.7 or possible
+           duplicate) → Event Fit rollup
+
+State change: EventStateChange row with propagated_at = NULL in the same catalog transaction
+              → on_commit enqueue → per-user versioned propagation → delivery rewrites sends,
+              personalization updates snapshots and conflicts → FR-54 notice
+
+Delivery: beat tick (≤60s) → sweep claims due ScheduledSend rows → version check → send with
+          an idempotency key on the correct stream</code></pre>
+<h3 id="6-8-the-browserapi-path-a-nice-concrete-detail">6.8 The browser→API path (a nice concrete detail)</h3>
+<pre><code>browser ──/api/*──► Next.js proxy.ts (same origin) ──API_BASE_URL──► Django Ninja</code></pre>
+<blockquote><p><em>&quot;The browser never calls Django directly: no CORS; cookies stay first-party on any hosting. The address is read per request.&quot;</em></p></blockquote>
+<p><strong>The gate that proves it:</strong> ESLint <strong>rejects</strong> <code>fetch</code>, <code>window.fetch</code>, <code>globalThis.fetch</code> and <code>self.fetch</code> in <code>app/</code> and <code>components/</code>, and rejects <code>openapi-fetch</code> imports outside <code>lib/backend-client.ts</code>.</p>
+<h3 id="6-9-your-frontend-surface-map">6.9 Your frontend surface map</h3>
+<p><code>frontend/app/</code> routes: <code>about</code> <code>browse</code> <code>confirm-email</code> <code>conflicts</code> <code>contact</code> <code>dev</code> <code>events</code> <code>events-in</code> <code>onboarding</code> <code>personal-events</code> <code>preview</code> <code>pricing</code> <code>privacy</code> <code>revalidate</code> <code>reset-password</code> <code>settings</code> <code>signin</code> <code>signup</code> <code>sitemap</code> <code>terms</code> <code>timeline</code> plus <code>robots.ts</code> and <code>sitemap.xml</code>.</p>
+<p><strong>UI system: &quot;None&quot;</strong> — no component library, no animation library. Vanilla components over the token layer, <code>&lt;dialog&gt;</code> for modals, one 240ms opacity transition. Enforced by <code>frontend/tests/architecture.test.ts</code> (a denylist).</p>
+<p><strong>The token rule that prevents drift:</strong> <code>frontend/styles/tokens.css</code> resets Tailwind&#x27;s colors, radii, shadows, animations, easings, fonts, spacing multiplier and breakpoints — so <strong>only DESIGN.md tokens exist as classes</strong>: <code>bg-surface-paper</code>, <code>text-ink-muted</code>, <code>rounded-card</code>, <code>shadow-floating</code>, <code>p-4</code> (= <code>spacing.4</code>), <code>font-display</code>. <em>&quot;Never use arbitrary hex or px values to get around the tokens.&quot;</em> And <strong>motion other than <code>.fade-in</code> is banned</strong> — a test scans <code>.tsx</code> markup for <code>transition-*</code>, <code>duration-*</code>, <code>delay-*</code>, <code>ease-*</code>, <code>animate-*</code>.</p>
+<h3 id="6-10-the-ci-gates-your-quality-bar-in-one-table">6.10 The CI gates (your quality bar, in one table)</h3>
+<p><code>.github/workflows/ci.yml</code> — three parallel jobs:</p>
+<div class="tw"><table><thead><tr><th>Job</th><th>Runs</th></tr></thead><tbody><tr><td><strong>backend</strong></td><td>services <code>pgvector/pgvector:0.8.6-pg18</code> + <code>redis:8-alpine</code>; <code>make lint-backend</code>, <code>manage.py check</code>, <code>makemigrations --check --dry-run</code>, <code>make coverage-backend</code></td></tr><tr><td><strong>contract</strong></td><td><code>make client</code> then <code>git diff --exit-code frontend/lib/api/</code></td></tr><tr><td><strong>frontend</strong></td><td>Node from <code>.nvmrc</code>; <code>make web-install</code>, <code>make lint-web</code>, <code>make test-web</code>, <code>pnpm build</code></td></tr></tbody></table></div>
+<p><strong>Required gates:</strong></p>
+<pre><code>ruff check  +  ruff format --check        (Python lint + format)
+ESLint     +  Prettier --check            (TS lint + format)
+lint-imports                               (import-linter, AD-2 contracts)
+python manage.py check                     (AD-15 retention registry)
+python manage.py makemigrations --check   (no missing migrations)
+pytest with coverage fail_under=80        (+ 100% on domain/)
+OpenAPI export → regenerate TS client → frontend typecheck   (AD-19)
+Vitest + Playwright E2E + axe-core zero serious/critical     (PRD §11.5)</code></pre>
+<p><strong>Makefile targets you&#x27;ll be asked about:</strong> <code>make dev</code> (all four processes), <code>make up</code> / <code>make down</code> (docker), <code>make doctor</code> (prerequisites), <code>make db-check</code> (verify schemas, pgvector, roles and <strong>schema isolation</strong>), <code>make client</code> (regenerate the TS client), <code>make coverage-backend</code>, <code>make lint-imports</code>, <code>make seed-dhaka</code> (register a <strong>real</strong> Dhaka source).</p>
+<p><strong>The ADAPTER_MODE trick — a great answer to &quot;how is your test suite deterministic?&quot;</strong></p>
+<blockquote><p><em>&quot;With <code>ADAPTER_MODE=fake</code> the whole stack — AI, embeddings, billing, calendar — runs with no API keys, so the test suite is deterministic and anyone can start it in one command.&quot;</em></p></blockquote>
+<p>(<code>tech-stack.md</code>: <code>ADAPTER_MODE=real</code> fails at startup until every port has a real adapter.)</p>
+<h3 id="6-11-the-constitution-your-policy-layer">6.11 The constitution — your policy layer</h3>
+<p><code>.specs-fire/standards/constitution.md</code>. Template sections: Git Workflow, Code Review, CI/CD, Security Policies, Documentation. <strong>Your project added a &quot;Source of Truth&quot; section at the top</strong> that isn&#x27;t in the template:</p>
+<blockquote><ul><li><em>&quot;<code>ARCHITECTURE-SPINE.md</code> binds all code. Its ADs (AD-1..AD-21) are invariants, not suggestions; <strong>deviating requires amending the spine first</strong>.&quot;</em></li><li><em>&quot;<strong>PRD §3 Glossary terms are used verbatim</strong> in code, APIs and UI. No synonyms. New nouns land in the Glossary in the same pass.&quot;</em></li></ul></blockquote>
+<p>Other highlights:</p>
+<ul><li><strong>Git:</strong> Conventional commits; branch strategy <code>PROD-NNNN-&lt;short-slug&gt;</code>; <em>&quot;main is always deployable&quot;</em></li><li><strong>Review:</strong> PR required, ≥1 approval, <strong>no self-merging to main</strong>, extra review for security-sensitive changes (auth, credentials, billing, schema routing, retention); <em>&quot;Migrations: forward-only, one per PR, reviewed for AD-3 schema routing and AD-15 retention declaration&quot;</em></li><li><strong>Security:</strong> <em>&quot;No secrets in code — config is validated once at startup via pydantic-settings&quot;</em>, <em>&quot;No PII in logs&quot;</em>, <em>&quot;Every calendar credential encrypted at rest&quot;</em>, <em>&quot;Ingested source content is untrusted input&quot;</em></li><li><strong>Docs:</strong> <em>&quot;The API contract is the generated OpenAPI schema (AD-19)&quot;</em>, <em>&quot;README kept up to date; <code>runbook.md</code> is the on-call first stop&quot;</em></li></ul>
+<p><strong>Hierarchical standards</strong> (monorepo support) — from <code>memory-bank.yaml</code>:</p>
+<pre><code>constitution:       { inheritance: always,  override: never  }
+tech-stack:         { inheritance: fallback, override: allowed }
+coding-standards:   { inheritance: fallback, override: allowed }
+testing-standards:  { inheritance: fallback, override: allowed }
+system-architecture:{ inheritance: fallback, override: allowed }</code></pre>
+<blockquote><p><em>&quot;constitution.md: ALWAYS from root, NEVER overridden by modules.&quot;</em></p></blockquote>
+<p><strong>Your five standards files</strong> (<code>.specs-fire/standards/</code>): <code>constitution.md</code>, <code>tech-stack.md</code>, <code>coding-standards.md</code>, <code>testing-standards.md</code>, <code>system-architecture.md</code> — each generated by the FIRE <code>project-init</code> skill from the <code>.hbs</code> templates, and each citing the spine as authoritative. Note they all end with: <em>&quot;Generated by specs.md - fabriqa.ai FIRE Flow&quot;</em>.</p>
+<hr>
+<h2 id="7-likely-viva-questions-your-answers">7. Likely viva questions → your answers</h2>
+<h3 id="7-1-methodology-questions">7.1 Methodology questions</h3>
+<p><strong>Q: &quot;What is AI-DLC and how is it different from normal SDLC?&quot;</strong></p>
+<blockquote><p>&quot;Normal SDLC sequences plan→code→test→review. AI-DLC moves the <em>human</em> effort to the front: specify, then gate, then generate, then verify. Because a model can write code quickly, the bottleneck becomes the specification and the verification of it. In my project every phase left an artifact I could be held to — a brief, a PRD, a spine, mockups, work items, plans, test reports, review reports, walkthroughs — all committed. That&#x27;s what made it AI-DLC and not just &#x27;I used a chatbot.&#x27;&quot;</p></blockquote>
+<p><strong>Q: &quot;Walk me through your AI-DLC flow.&quot;</strong></p>
+<blockquote><p>&quot;Seven phases: Intent → Inception → Requirements → Design → Architecture → Construction → Testing. Inception was three strategy passes each reconciled back into the brief. Requirements was a PRD with 60 FRs and numbered amendments. Design was 42 FR-tagged mockups. Architecture was a spine with 21 ADs enforced by 21 import contracts. Construction was 23 intents → 251 work items → 57 runs, each with plan/test-report/review-report/walkthrough. Testing was 12,048 tests plus mutation testing.&quot;</p></blockquote>
+<p><strong>Q: &quot;What is BMAD?&quot;</strong></p>
+<blockquote><p>&quot;Breakthrough Method for Agile AI-Driven Development — v6.11.0 here, at <code>_bmad/</code>. It&#x27;s ceremony-based: a fixed chain of artefacts, each produced by a named agent persona, each reviewed before the next. I used its planning half: brainstorm → brief → PRD → review → architecture → UX.&quot;</p></blockquote>
+<p><strong>Q: &quot;What&#x27;s the difference between your BMAD intent and a FIRE intent?&quot;</strong></p>
+<blockquote><p>&quot;FIRE&#x27;s intent is a <em>delivery objective</em> that gets decomposed into work items — e.g. <code>timeline-and-conflicts</code>. BMAD&#x27;s intent is an <em>input to be specced</em> into a SPEC kernel. They live at different levels and both exist here: BMAD produced the PRD/UX/Architecture companions; FIRE consumed them via <code>state.yaml</code>&#x27;s <code>planning_sources</code>.&quot;</p></blockquote>
+<p><strong>Q: &quot;Why didn&#x27;t you do Epics and Stories?&quot;</strong></p>
+<blockquote><p>&quot;The skill was installed but never invoked. FIRE&#x27;s intent briefs and 251 work items filled that role — each work item carries its own acceptance criteria and is the unit the build actually plans against. My own traceability matrix says it outright: &#x27;not yet created… the closest equivalent is the FIRE work-item set.&#x27; The difference is that my work items aren&#x27;t in the classic &#x27;As a… I want… so that…&#x27; form — they&#x27;re intent-scoped, FR-cited, token-cited testable checkboxes. If I did it again I&#x27;d run <code>bmad-create-epics-and-stories</code> so the PRD→story traceability was native rather than reconstructed by hand.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you know BMAD and SPECsmd didn&#x27;t contradict each other?&quot;</strong></p>
+<blockquote><p>&quot;Three binding mechanisms, not vibes. First, FR numbering is globally stable and load-bearing — FR-32 means the same thing in the PRD, the Capability Map, DESIGN.md, the work items and the test names. Second, the PRD §3 Glossary is a contract: downstream artifacts must use those terms exactly, and the spine says &#x27;terminology is not ours to choose.&#x27; Third, amendments propagate — A-8 lifted FR-32 and FR-33 into MVP and every document it touched carries A-8. And I proved it: the traceability matrix scores all 45 MVP FRs across three alignments — 36 FULL / 2 MISSING in Design, 45 FULL in Architecture, and a Section C scored against running code at file:line resolution.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you handle requirement drift?&quot;</strong></p>
+<blockquote><p>&quot;Numbered amendments — A-1 through A-28 — each recorded in the frontmatter of every artifact it touches. The exemplar is A-23: the traceability matrix found FR-20, FR-28, FR-49 and FR-55 had shipped without a design, so A-23 added the missing design artifacts <em>describing what was already built</em> without changing a requirement, and recorded two as-built divergences rather than silently adopting them. Requirements changed; they never changed silently.&quot;</p></blockquote>
+<p><strong>Q: &quot;What is a checkpoint / adaptive checkpoint?&quot;</strong></p>
+<blockquote><p>&quot;Traditional methods have fixed checkpoints — 10 to 26 of them. FIRE has 0 to 2, chosen by complexity and by your autonomy bias. Autopilot = 0 checkpoints, confirm = 1 (I approve the plan), validate = 2 (I approve the design doc, then the plan). My project runs on <code>balanced</code> bias, so medium work is confirm and high work is validate. And I chose per work item, based on how much I understood about it.&quot;</p></blockquote>
+<p><strong>Q: &quot;What is the SPEC kernel?&quot;</strong></p>
+<blockquote><p>&quot;A five-field contract — Why, Capabilities, Constraints, Non-goals, Success signal — with companion files for load-bearing content that doesn&#x27;t fit. The separator rule is: the kernel cites it, the companion holds it, and if a kernel field starts bulleting into sub-bullets the content has outgrown the kernel. Honest note: there&#x27;s no <code>SPEC.md</code> in my repo — the <code>bmad-spec</code> skill is installed and defines the model, but I materialised the artifacts through the ceremony skills, each with the append-only <code>.memlog.md</code> the kernel prescribes. The four planning artifacts function as the companions.&quot;</p></blockquote>
+<p><strong>Q: &quot;What is a memlog?&quot;</strong></p>
+<blockquote><p>&quot;An append-only, chronological working-memory log for an AI workflow — &#x27;LLM-optimal working memory for a skill&#x27;, implemented in <code>_bmad/scripts/memlog.py</code>. Three invariants: append-only and never reordered; write-only and blind, so the caller never re-reads mid-session; and no lifecycle status, because &#x27;whether the work is done, blocked, or paused is itself a fact that happened.&#x27; It persists across sessions, so a fresh agent can load it and continue. That&#x27;s how I kept a multi-month AI workflow coherent.&quot;</p></blockquote>
+<p><strong>Q: &quot;How does an AI agent remember where it left off between sessions?&quot;</strong></p>
+<blockquote><p>&quot;Two mechanisms. The memlog — append-only, chronological, never rewritten. And <code>NEXT-SESSION-HANDOFF.md</code> after each major run: where the project is, the last run&#x27;s item chain, carry-over decisions to respect, current code state, commands that matter, the quality bar, and what&#x27;s still open for a human. Plus <code>state.yaml</code> with <code>current_phase</code> per item — resume is driven by that, never by sniffing which files exist.&quot;</p></blockquote>
+<h3 id="7-2-engineering-questions">7.2 Engineering questions</h3>
+<p><strong>Q: &quot;Explain your architecture in two minutes.&quot;</strong></p>
+<blockquote><p>&quot;Django modular monolith, ports-and-adapters at every external edge, two Python runtimes from one repo, plus a Next.js client that talks only through a generated OpenAPI client. Six Django apps — ingestion, catalog, personalization, delivery, identity, editorial. The layer cake is config|worker → apps|adapters → ports → domain → shared, and import-linter enforces it in CI, so the diagram can&#x27;t drift from the code. One Postgres with two schemas, catalog and personal, and no join may cross between them.&quot;</p></blockquote>
+<p><strong>Q: &quot;Why schema separation? Isn&#x27;t that overkill?&quot;</strong></p>
+<blockquote><p>&quot;It was a deliberate cost. The requirement was that public and personal data be isolatable — a 30-day deletion guarantee and per-category retention windows. A convenience join would make those unenforceable. So the two schemas are two Django <code>DATABASES</code> entries over one Postgres with separate <code>search_path</code>s, and Django can&#x27;t create relations across databases — the mistake is impossible to <em>write</em>. The accepted cost, recorded in the spine, is that no transaction spans both schemas; operations touching both are ordered and idempotent instead.&quot;</p></blockquote>
+<p><strong>Q: &quot;Why a modular monolith instead of microservices?&quot;</strong></p>
+<blockquote><p>&quot;One codebase and one database keep MVP velocity high, and import-linter-enforced boundaries keep the modules splittable later. The spine says service extraction is deferred until a module&#x27;s profile actually diverges. The one place I did separate is by <em>workload</em>, not by domain: the API runtime and the worker runtime are separate deployables, because the &lt;500ms p95 read path must not be sharing a process with crawl and LLM batches. That&#x27;s AD-1.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you keep the frontend and backend in sync?&quot;</strong></p>
+<blockquote><p>&quot;AD-19: the API contract is generated, never hand-written. Django Ninja produces the OpenAPI schema; <code>make client</code> regenerates the TypeScript client from it; CI regenerates and then <code>git diff --exit-code</code> the client directory, so a hand-edit or a stale client fails the build. Locally <code>backend/tests/api/test_contract.py</code> already fails when the committed schema doesn&#x27;t match the live API. And ESLint bans <code>fetch</code> in <code>app/</code> and <code>components/</code> so you literally can&#x27;t bypass the client.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you know your tests are real?&quot;</strong></p>
+<blockquote><p>&quot;Mutation testing. Every work item had to survive deliberate sabotage — break the code and the suite must go red. The survivors found real blindness: a precedence rule that lived only in a comment because no test had ever rendered a card with both facts at once; a test asserting <code>exists()</code> after the call, true whether or not the code did anything; a test that hung instead of failing. At HEAD: 39 mutations, 39 caught, 0 survived. I stopped asking whether the tests pass and started asking whether they <em>can</em> fail.&quot;</p></blockquote>
+<p><strong>Q: &quot;Give me a bug you found.&quot;</strong></p>
+<blockquote><p>&quot;The real Eventbrite Dhaka feed. Everything ran on recorded fixtures, so CI was perfectly green — then I pointed Browse at the live feed and it broke. The feed writes the city two ways, &#x27;Dhaka&#x27; and &#x27;ঢাকা&#x27;, and the domain keyed them as two separate cities, so half of Dhaka&#x27;s events were invisible under a heading that named Dhaka. The obvious fix — normalise the spelling on ingest — would have dropped events entirely, because venue matching fingerprints the feed&#x27;s own spelling. It had to be reconciled on the read side. Fixtures prove the code; only the world proves the product.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you guarantee exactly-once email delivery?&quot;</strong></p>
+<blockquote><p>&quot;I don&#x27;t, and I chose that deliberately. AD-7 is at-least-once with dedupe: the idempotency key is minted at row creation, not at send time, so it survives log scrubbing, and the sweep claims rows with <code>FOR UPDATE SKIP LOCKED</code> so two workers can&#x27;t take the same row. The important architectural choice is that the schedule lives in Postgres <code>ScheduledSend</code> rows, swept every ≤60s — not in per-reminder Celery tasks. So Redis loss never loses a reminder.&quot;</p></blockquote>
+<p><strong>Q: &quot;How do you test the multi-database schema separation?&quot;</strong></p>
+<blockquote><p>&quot;pytest-django allows only the <code>default</code> alias unless a test declares more, so any test touching <code>catalog</code> must declare both or it fails with &#x27;Database queries to catalog are not allowed&#x27;. Tests that need to observe a commit need <code>transaction=True</code>, or pytest-django wraps every alias in an outer atomic and nothing is ever committed. <code>tests/roles.py</code> runs statements as a restricted role inside a rolled-back transaction and passes only on exactly <code>InsufficientPrivilege</code> — so a trigger error can&#x27;t mask a missing REVOKE.&quot;</p></blockquote>
+<p><strong>Q: &quot;What&#x27;s your AI cost story?&quot;</strong></p>
+<blockquote><p>&quot;AD-8: every model call goes through one gateway, which owns the fallback and writes a per-call cost row in the same transaction as the result. Haiku 4.5 primary, Sonnet 5 fallback. The FR-29 dashboard in <code>editorial</code> reads costs through a port query, never by importing the adapter&#x27;s models. And the traceability matrix marked FR-29 as PARTIAL — honestly — because a per-call row list isn&#x27;t the per-MAU TCO with a nine-category breakdown the requirement asked for.&quot;</p></blockquote>
+<h3 id="7-3-trap-questions">7.3 Trap questions</h3>
+<p><strong>Q: &quot;Isn&#x27;t your documentation just decoration? Does any of it change what the code does?&quot;</strong></p>
+<blockquote><p>&quot;Yes, and I can point at three places. First, the design tokens: <code>tokens.css</code> resets Tailwind&#x27;s palette so only DESIGN.md tokens exist as classes — the documentation <em>is</em> the build. Second, the import contracts: 21 import-linter contracts named after architecture decisions, failing CI when the layering breaks — the diagram cannot drift from the code. Third, ADR-0025: the ranking weights are pinned by a test that reads the ADR file and checks it lists the weights it claims to authorise, so changing a weight requires a human to edit the document, and CI fails either way.&quot;</p></blockquote>
+<p><strong>Q: &quot;Your traceability matrix said &#x27;0 missing / 0 partial&#x27; and then changed its mind. Which is right?&quot;</strong></p>
+<blockquote><p>&quot;The second one. The 2026-11-21 pass explicitly supersedes the 2026-11-17 one and retires its own over-scores: &#x27;the differences are not cosmetic — they are five places where the previous matrix scored against <em>intent</em> rather than against the code.&#x27; FR-14 was FULL but the LLM extraction path doesn&#x27;t exist; FR-53 was FULL but polling ships and provider webhooks don&#x27;t. I&#x27;d rather ship a matrix that moves than one that looks clean.&quot;</p></blockquote>
+<p><strong>Q: &quot;What would you do differently?&quot;</strong></p>
+<blockquote><p>&quot;Three things. First, I&#x27;d run <code>bmad-create-epics-and-stories</code> so the PRD→story traceability is native rather than reconstructed by hand in the matrix. Second, I&#x27;d keep the traceability matrix live instead of regenerating it in bursts — it just caught five over-scores and four FRs that had shipped with no design. Third, I&#x27;d write the guarantee first, every time: I asked for a city picker and got a dropdown, but I wrote &#x27;the stored city is never silently rewritten&#x27; and got eleven work items and a 422. That&#x27;s the difference between a ticket and a spec.&quot;</p></blockquote>
+<p><strong>Q: &quot;Wasn&#x27;t using AI to write code the point? What did you actually do?&quot;</strong></p>
+<blockquote><p>&quot;I moved my attention to the front of the work. Approving a plan costs ten minutes; reviewing the wrong implementation costs a day. What actually changed the outcome was AI holding me to what I had already written down — reading the PRD back against the architecture, the mockups and the running code, and refusing to let me call something done because I remembered deciding it. The value didn&#x27;t arrive in the construction phase. It arrived at the gates.&quot;</p></blockquote>
+<hr>
+<h2 id="8-quick-file-path-index">8. Quick file-path index</h2>
+<p><strong>Methodology definitions</strong></p>
+<pre><code>.specsmd/fire/README.md                          ← FIRE overview (hierarchy, agents, commands)
+.specsmd/fire/quick-start.md                    ← Intent → Work Item → Run
+.specsmd/fire/memory-bank.yaml                   ← THE SCHEMA (241 lines) — start here
+.specsmd/fire/manifest.yaml
+.specsmd/fire/agents/{orchestrator,planner,builder}/agent.md
+.specsmd/fire/agents/*/skills/*/SKILL.md         ← 11 skills
+.specsmd/fire/agents/*/skills/*/templates/*.hbs  ← 12 templates
+.specsmd/fire/agents/builder/skills/run-execute/scripts/{init-run,complete-run,update-phase,update-checkpoint}.cjs
+.claude/skills/bmad-spec/SKILL.md                ← SPEC kernel definition + Spec Law
+.bmad/scripts/memlog.py                          ← append-only working memory
+_bmad/config.toml                                ← BMAD v6.11.0, 8 agent personas
+_bmad/{core,bmm,cis,tea,bmb}/config.yaml
+_bmad/core/v6-shims/README.md                    ← backward-compat forwarders</code></pre>
+<p><strong>Your project&#x27;s artefacts</strong></p>
+<pre><code>_bmad-output/brainstorming/brain-*-2026-08-1*/          ← 2 sessions, 119 memlog entries
+_bmad-output/{innovation-strategy,blue-ocean-strategy,design-thinking}-2026-08-19.md
+_bmad-output/planning-artifacts/briefs/brief-EventPulse360-2026-08-19/brief.md
+_bmad-output/planning-artifacts/prds/prd-EventPulse24-2026-08-19/{prd.md,addendum.md,.memlog.md,review-*.md,reconcile-*.md}
+_bmad-output/planning-artifacts/ux-designs/ux-EventPulse24-2026-08-23/{DESIGN.md,EXPERIENCE.md,mockups/}
+_bmad-output/planning-artifacts/architecture/architecture-EventPulse24-2026-09-04/ARCHITECTURE-SPINE.md
+_bmad-output/planning-artifacts/traceability/TRACEABILITY.md
+.specs-fire/state.yaml                                        ← 2754 lines, single source of truth
+.specs-fire/standards/{constitution,tech-stack,coding-standards,testing-standards,system-architecture}.md
+.specs-fire/intents/&lt;23 intents&gt;/{brief.md,work-items/*.md}
+.specs-fire/runs/run-eventpulse24-{001..057}/
+.specs-fire/runs/NEXT-SESSION-HANDOFF.md
+.agents/skills/doc-trace/SKILL.md                            ← traceability generator</code></pre>
+<p><strong>Your code</strong></p>
+<pre><code>backend/domain/                  ← 19 pure modules (stdlib only)
+backend/apps/{ingestion,catalog,personalization,delivery,identity,editorial}/
+backend/ports/                   ← 13 port interfaces
+backend/adapters/                ← 10 adapter implementations
+backend/shared/{db.py,constants.py,ids.py,models.py,retention.py,actor.py,errors.py}
+backend/config/{databases.py,settings.py,errors.py,celery.py}
+backend/pyproject.toml           ← 21 import-linter contracts
+backend/apps/*/migrations/*.py   ← your DDL
+backend/tests/{domain,api,worker,architecture,e2e}/
+frontend/app/                    ← 25+ routes
+frontend/components/ frontend/styles/tokens.css frontend/lib/api/ (GENERATED)
+frontend/tests/ frontend/e2e/
+docs/adr/ADR-0025.md
+Makefile                         ← all the gates
+.github/workflows/ci.yml
+presentation/ai-dlc-journey.html ← your own viva narrative — READ THIS LAST</code></pre>
+<hr>
+<h2 id="9-revision-checklist-the-night-before">9. Revision checklist (the night before)</h2>
+<ul class="check"><li>The 60-second version (§0) — <strong>say it out loud, twice</strong></li><li>The BMAD chain: brainstorm → brief → PRD → review → architecture → UX → <em>(epics skipped)</em> → FIRE → traceability</li><li>The FIRE chain: intent → work item → run; and inside a run: plan → execute → test → review → walkthrough</li><li>Three modes: autopilot (0 gates) / confirm (1) / validate (2); your bias = <code>balanced</code></li><li>The four numbers: <strong>23 intents, 251 work items, 57 runs, 45 MVP FRs</strong></li><li><strong>AD-3</strong> (schema separation) — Binds / Prevents / Rule / Enforcement / Accepted cost, from memory</li><li><strong>AD-7</strong> (idempotent sweep) and <strong>AD-19</strong> (generated contract) — one line each</li><li>The <strong>three lessons</strong> (§1.3) and <strong>four lessons</strong> (§1.3, Lesson 4)</li><li>The <strong>two honest admissions</strong>: no Epics/Stories, and no <code>SPEC.md</code> — both with the reason</li><li>The <strong>A-3 → A-25 defect</strong> and how ADR-0025 + the pinned test closed it</li><li><strong>DDL vs DML</strong> and where your DDL actually lives (Django migrations)</li><li>Re-read <code>presentation/ai-dlc-journey.html</code> end to end — it <em>is</em> your answer</li></ul>
+<hr>
+<p><em>Every path in this document was verified against the repository on 2026-12-15. If an examiner asks you to prove a claim, open the file — it says what is written here.</em></p>
+  </main>
+</div>
+</body>
+</html>
